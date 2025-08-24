@@ -1,13 +1,118 @@
-# Welcome to your Expo app 👋
+# Bike Brains - Mobile Application
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Bike Brains is a React Native mobile application built with Expo, designed to provide a comprehensive cycling experience with features like route tracking, social sharing, and performance metrics.
 
-## Get started
+## 🚀 Getting Started
 
-1. Install dependencies
+### Prerequisites
 
+Before you begin, ensure you have the following installed on your development machine:
+
+- [Node.js](https://nodejs.org/) (v18 or later)
+- [npm](https://www.npmjs.com/) (comes with Node.js) or [Yarn](https://yarnpkg.com/)
+- [Expo CLI](https://docs.expo.dev/get-started/installation/) (install globally)
+- [Git](https://git-scm.com/)
+- For iOS development: Xcode (Mac only)
+- For Android development: Android Studio
+
+### 🛠 Installation
+
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/your-username/bike-brains.git
+   cd bike-brains
+   ```
+
+2. **Install dependencies**
    ```bash
    npm install
+   # or
+   yarn install
+   ```
+
+3. **Set up environment variables**
+   Create a `.env` file in the root directory and add the following variables:
+   ```env
+   EXPO_PUBLIC_SUPABASE_URL=your_supabase_url
+   EXPO_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+   ```
+
+4. **Start the development server**
+   ```bash
+   npx expo start
+   ```
+   This will open the Expo developer tools in your browser.
+
+### 📱 Running the App
+
+#### On iOS Simulator
+1. Make sure you have Xcode installed
+2. Press `i` in the terminal where Expo is running
+
+#### On Android Emulator
+1. Make sure you have Android Studio installed and an emulator set up
+2. Press `a` in the terminal where Expo is running
+
+#### On Physical Device
+1. Install the Expo Go app on your device
+2. Scan the QR code shown in the terminal or in the Expo developer tools
+
+### 🔧 Project Structure
+
+```
+bike-brains/
+├── app/                 # Main application code
+├── assets/              # Images, fonts, and other static files
+├── components/          # Reusable UI components
+├── constants/           # Constants and configuration
+├── hooks/               # Custom React hooks
+├── lib/                 # Utility functions and services
+├── screens/             # Screen components
+├── .gitignore
+├── app.json            # Expo configuration
+├── package.json        # Project dependencies
+└── README.md           # This file
+```
+
+### 📦 Dependencies
+
+- **Navigation**: `@react-navigation/native`, `@react-navigation/bottom-tabs`
+- **State Management**: `zustand`
+- **Authentication**: `@clerk/clerk-react`
+- **Database**: `@supabase/supabase-js`
+- **UI Components**: `react-native-reanimated`, `react-native-safe-area-context`
+- **Icons**: `lucide-react-native`
+- **Others**: `expo-av`, `expo-camera`, `expo-image`, etc.
+
+### 🚀 Deployment
+
+#### For iOS:
+```bash
+eas build --platform ios
+```
+
+#### For Android:
+```bash
+eas build --platform android
+```
+
+### 🤝 Contributing
+
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
+
+### 📄 License
+
+This project is licensed under the 0BSD License - see the [LICENSE](LICENSE) file for details.
+
+### 🙏 Acknowledgments
+
+- [Expo](https://expo.dev/) for the amazing development experience
+- [React Native](https://reactnative.dev/) for the framework
+- All contributors who have helped shape this project
    ```
 
 2. Start the app

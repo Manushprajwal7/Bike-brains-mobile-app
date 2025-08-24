@@ -1,33 +1,34 @@
+import AntDesign from '@expo/vector-icons/AntDesign';
+import Feather from '@expo/vector-icons/Feather';
+import FontAwesome6 from '@expo/vector-icons/FontAwesome6';
+import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { NavigationContainer } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
-import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { StyleSheet, Text } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
-import HomeScreen from "./screens/HomeScreen";
-import PostScreen from "./screens/PostScreen";
-import SearchScreen from "./screens/SearchScreen";
-import NotificationsScreen from "./screens/NotificationsScreen";
-import ProfileScreen from "./screens/ProfileScreen";
-import OnboardingScreen from "./screens/auth/OnboardingScreen";
-import LoginScreen from "./screens/auth/LoginScreen";
-import RegisterScreen from "./screens/auth/RegisterScreen";
-import ProfileSetupScreen from "./screens/auth/ProfileSetupScreen";
-import TabBar from "./components/TabBar";
-import { useTheme } from "./lib/theme";
-import LiveHelpScreen from "./screens/LiveHelpScreen";
-import MarketplaceScreen from "./screens/MarketplaceScreen";
-import EventsScreen from "./screens/EventsScreen";
-import OBDHelperScreen from "./screens/OBDHelperScreen";
-import GroupsScreen from "./screens/GroupsScreen";
-import TranslateScreen from "./screens/TranslateScreen";
-import RemindersScreen from "./screens/RemindersScreen";
-import VisualSearchScreen from "./screens/VisualSearchScreen";
-import SettingsScreen from "./screens/SettingsScreen";
-import VehicleRegistrationScreen from "./screens/VehicleRegistrationScreen";
-import MessagingScreen from "./screens/MessagingScreen";
-import HelpSupportScreen from "./screens/HelpSupportScreen";
-import AchievementsScreen from "./screens/AchievementsScreen";
-import OnboardingFeatureSlides from "./screens/OnboardingFeatureSlides";
+import TabBar from "../components/TabBar";
+import { useTheme } from "../lib/theme";
+import AchievementsScreen from "../screens/AchievementsScreen";
+import EventsScreen from "../screens/EventsScreen";
+import GroupsScreen from "../screens/GroupsScreen";
+import HelpSupportScreen from "../screens/HelpSupportScreen";
+import HomeScreen from "../screens/HomeScreen";
+import LiveHelpScreen from "../screens/LiveHelpScreen";
+import LoginScreen from "../screens/LoginScreen";
+import MarketplaceScreen from "../screens/MarketplaceScreen";
+import MessagingScreen from "../screens/MessagingScreen";
+import OBDHelperScreen from "../screens/OBDHelperScreen";
+import OnboardingFeatureSlides from "../screens/OnboardingFeatureSlides";
+import OnboardingScreen from "../screens/OnboardingScreen";
+import PostScreen from "../screens/PostScreen";
+import ProfileScreen from "../screens/ProfileScreen";
+import ProfileSetupScreen from "../screens/ProfileSetupScreen";
+import RegisterScreen from "../screens/RegisterScreen";
+import RemindersScreen from "../screens/RemindersScreen";
+import SearchScreen from "../screens/SearchScreen";
+import SettingsScreen from "../screens/SettingsScreen";
+import TranslateScreen from "../screens/TranslateScreen";
+import { default as VehicleRegistrationScreen, default as VisualSearchScreen } from "../screens/VehicleRegistrationScreen";
 
 const Stack = createNativeStackNavigator();
 const Tab = createBottomTabNavigator();
@@ -37,7 +38,12 @@ function MainTabs() {
   return (
     <Tab.Navigator
       tabBar={(props) => <TabBar {...props} />}
-      screenOptions={{ headerShown: false }}
+      screenOptions={{
+        headerShown: false,
+        header: () => null,
+        tabBarShowLabel: false,
+        tabBarStyle: { display: 'none' },
+      }}
     >
       <Tab.Screen
         name="Home"
@@ -46,7 +52,7 @@ function MainTabs() {
           tabBarLabel: "Home",
           tabBarIcon: ({ color }) => (
             <>
-              <Text style={{ color, fontSize: 20 }}>🏠</Text>
+              <Text style={{ color, fontSize: 20 }}><AntDesign name="home" size={24} color="white" /></Text>
             </>
           ),
         }}
@@ -57,7 +63,7 @@ function MainTabs() {
         options={{
           tabBarLabel: "Post",
           tabBarIcon: ({ color }) => (
-            <Text style={{ color, fontSize: 20 }}>➕</Text>
+            <Text style={{ color, fontSize: 20 }}><AntDesign name="plus" size={24} color="white" /></Text>
           ),
         }}
       />
@@ -67,7 +73,7 @@ function MainTabs() {
         options={{
           tabBarLabel: "Search",
           tabBarIcon: ({ color }) => (
-            <Text style={{ color, fontSize: 20 }}>🔍</Text>
+            <Text style={{ color, fontSize: 20 }}><Feather name="search" size={24} color="white" /></Text>
           ),
         }}
       />
@@ -78,7 +84,7 @@ function MainTabs() {
         options={{
           tabBarLabel: "Messages",
           tabBarIcon: ({ color }) => (
-            <Text style={{ color, fontSize: 20 }}>💬</Text>
+            <Text style={{ color, fontSize: 20 }}><FontAwesome6 name="message" size={24} color="white" /></Text>
           ),
         }}
       />
@@ -88,7 +94,7 @@ function MainTabs() {
         options={{
           tabBarLabel: "Profile",
           tabBarIcon: ({ color }) => (
-            <Text style={{ color, fontSize: 20 }}>👤</Text>
+            <Text style={{ color, fontSize: 20 }}><AntDesign name="user" size={24} color="white" /></Text>
           ),
         }}
       />
@@ -101,7 +107,7 @@ function RootStack() {
     <Stack.Navigator
       screenOptions={{
         headerShown: false,
-        animation: "slide_from_right",
+        animation: 'slide_from_right',
       }}
     >
       <Stack.Screen name="Onboarding" component={OnboardingScreen} />
