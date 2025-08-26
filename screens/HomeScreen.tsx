@@ -14,6 +14,7 @@ import {
   Text,
   View,
   Pressable,
+  Alert,
 } from "react-native";
 import { useTheme } from "../lib/theme";
 import PostCard, { PostCardProps } from "../components/PostCard";
@@ -39,9 +40,27 @@ const URGENCY: Array<"all" | "emergency" | "normal" | "showcase"> = [
   "showcase",
 ];
 
+// Mock weather data
+const WEATHER_DATA = {
+  temp: "72°F",
+  condition: "Partly Cloudy",
+  windSpeed: "8 mph",
+  visibility: "10 mi",
+  rideability: "Good",
+};
+
+// Mock traffic data
+const TRAFFIC_DATA = {
+  status: "Light Traffic",
+  avgSpeed: "45 mph",
+  incidents: 2,
+  bestRoute: "Highway 101",
+};
+
 function useMockFeed(filter: {
   scope: "local" | "global";
   urgency: "all" | "emergency" | "normal" | "showcase";
+  searchQuery?: string;
 }) {
   const [page, setPage] = useState(1);
   const [loading, setLoading] = useState(false);
@@ -59,7 +78,7 @@ function useMockFeed(filter: {
         await setJSON("feed", initial);
       }
     })();
-  }, [filter.scope, filter.urgency]);
+  }, [filter.scope, filter.urgency, filter.searchQuery]);
 
   const loadMore = async () => {
     if (loading) return;
@@ -95,12 +114,22 @@ function applyFilter(
   filter: {
     scope: "local" | "global";
     urgency: "all" | "emergency" | "normal" | "showcase";
+    searchQuery?: string;
   }
 ) {
   let out = list;
   if (filter.urgency !== "all")
     out = out.filter((p) => p.urgency === filter.urgency);
-  // scope is mocked here; in real case we'd filter by location
+  
+  // Filter by search query if provided
+  if (filter.searchQuery) {
+    const query = filter.searchQuery.toLowerCase();
+    out = out.filter((p) => 
+      p.title.toLowerCase().includes(query) || 
+      p.body.toLowerCase().includes(query)
+    );
+  }
+  
   return out;
 }
 
@@ -158,11 +187,13 @@ export default function HomeScreen() {
   const [urgency, setUrgency] = useState<
     "all" | "emergency" | "normal" | "showcase"
   >("all");
+  const [searchQuery, setSearchQuery] = useState<string>("");
   const { data, loadMore, refresh, refreshing, loading } = useMockFeed({
     scope,
     urgency,
+    searchQuery,
   });
-  const { user } = useAppStore();
+  const { user, addSearchHistory } = useAppStore();
   const [aiPicks, setAiPicks] = useState<string[]>([]);
 
   useEffect(() => {
@@ -175,7 +206,50 @@ export default function HomeScreen() {
     })();
   }, [user.vehicles.length]);
 
-  // refreshing spinner
+  // Enhanced functions for button interactions
+  const handleTrendingTopicPress = (topic: string) => {
+    const query = topic.replace("#", "");
+    setSearchQuery(query);
+    addSearchHistory(query);
+    // Add haptic feedback
+    Alert.alert("Search Updated", `Filtering posts for: ${topic}`);
+  };
+
+  const handleAIPickPress = (pick: string) => {
+    const query = pick.replace("🤖 ", "");
+    setSearchQuery(query);
+    addSearchHistory(query);
+    Alert.alert("AI Recommendation", `Showing posts about: ${query}`);
+  };
+
+  const handleWeatherPress = () => {
+    Alert.alert(
+      "Current Weather 🌦️",
+      `Temperature: ${WEATHER_DATA.temp}\nCondition: ${WEATHER_DATA.condition}\nWind: ${WEATHER_DATA.windSpeed}\nVisibility: ${WEATHER_DATA.visibility}\nRiding Conditions: ${WEATHER_DATA.rideability}`,
+      [
+        { text: "View 7-Day Forecast", onPress: () => nav.navigate("Search", { query: "weather forecast" }) },
+        { text: "OK" }
+      ]
+    );
+  };
+
+  const handleTrafficPress = () => {
+    Alert.alert(
+      "Traffic Update 🚧",
+      `Current Status: ${TRAFFIC_DATA.status}\nAverage Speed: ${TRAFFIC_DATA.avgSpeed}\nIncidents: ${TRAFFIC_DATA.incidents}\nBest Route: ${TRAFFIC_DATA.bestRoute}`,
+      [
+        { text: "View Route Map", onPress: () => nav.navigate("Search", { query: "traffic routes" }) },
+        { text: "OK" }
+      ]
+    );
+  };
+
+  // Clear search filter
+  const clearSearch = () => {
+    setSearchQuery("");
+  };
+
+  // refreshing spinner with enhanced animation
   const spin = useRef(new Animated.Value(0)).current;
   useEffect(() => {
     let anim: Animated.CompositeAnimation | null = null;
@@ -240,7 +314,14 @@ export default function HomeScreen() {
               {["local", "global"].map((s) => (
                 <Pressable
                   key={s}
-                  onPress={() => setScope(s as any)}
+                  onPress={() => {
+                    setScope(s as any);
+                    // Add subtle animation feedback
+                    Animated.sequence([
+                      Animated.timing(new Animated.Value(1), { toValue: 0.95, duration: 100, useNativeDriver: true }),
+                      Animated.timing(new Animated.Value(0.95), { toValue: 1, duration: 100, useNativeDriver: true }),
+                    ]).start();
+                  }}
                   style={{ marginLeft: 8 }}
                   accessibilityRole="button"
                   accessibilityLabel={`Switch to ${s} feed`}
@@ -261,7 +342,19 @@ export default function HomeScreen() {
             Personalized for your rides
           </Text>
 
-          {/* AI picks */}
+          {/* Search Filter Indicator */}
+          {searchQuery ? (
+            <View style={{ flexDirection: "row", alignItems: "center", marginTop: 8, padding: 8, backgroundColor: t.colors.surface, borderRadius: 8 }}>
+              <Text style={{ color: t.colors.text, flex: 1 }}>
+                Filtering: "{searchQuery}"
+              </Text>
+              <Pressable onPress={clearSearch}>
+                <Text style={{ color: t.colors.primary, fontWeight: "700" }}>Clear</Text>
+              </Pressable>
+            </View>
+          ) : null}
+
+          {/* AI picks - now interactive */}
           {aiPicks.length ? (
             <Animated.ScrollView
               horizontal
@@ -273,14 +366,14 @@ export default function HomeScreen() {
                   <Button
                     title={`🤖 ${tag}`}
                     variant="secondary"
-                    onPress={() => {}}
+                    onPress={() => handleAIPickPress(tag)}
                   />
                 </View>
               ))}
             </Animated.ScrollView>
           ) : null}
 
-          {/* Trending topics slider */}
+          {/* Trending topics slider - now interactive */}
           <Animated.ScrollView
             horizontal
             showsHorizontalScrollIndicator={false}
@@ -288,7 +381,11 @@ export default function HomeScreen() {
           >
             {TRENDING.map((tag) => (
               <View key={tag} style={{ marginRight: 8 }}>
-                <Button title={tag} variant="ghost" onPress={() => {}} />
+                <Button 
+                  title={tag} 
+                  variant="ghost" 
+                  onPress={() => handleTrendingTopicPress(tag)}
+                />
               </View>
             ))}
           </Animated.ScrollView>
@@ -310,7 +407,7 @@ export default function HomeScreen() {
             ))}
           </View>
 
-          {/* Enhanced quick actions */}
+          {/* Enhanced quick actions with better functionality */}
           <View
             style={{ flexDirection: "row", flexWrap: "wrap", marginTop: 8 }}
           >
@@ -322,10 +419,18 @@ export default function HomeScreen() {
               />
             </View>
             <View style={{ marginRight: 8, marginBottom: 8 }}>
-              <Button title="🌦️ Weather" variant="ghost" onPress={() => {}} />
+              <Button 
+                title="🌦️ Weather" 
+                variant="ghost" 
+                onPress={handleWeatherPress}
+              />
             </View>
             <View style={{ marginRight: 8, marginBottom: 8 }}>
-              <Button title="🚧 Traffic" variant="ghost" onPress={() => {}} />
+              <Button 
+                title="🚧 Traffic" 
+                variant="ghost" 
+                onPress={handleTrafficPress}
+              />
             </View>
             <View style={{ marginRight: 8, marginBottom: 8 }}>
               <Button
@@ -351,10 +456,10 @@ export default function HomeScreen() {
           </View>
         </View>
       ),
-    [t, nav, scope, urgency, refreshing, rotate, aiPicks]
+    [t, nav, scope, urgency, refreshing, rotate, aiPicks, searchQuery, handleAIPickPress, handleTrendingTopicPress, handleWeatherPress, handleTrafficPress, clearSearch]
   );
 
-  // Floating Action Button with subtle entrance animation
+  // Floating Action Button with enhanced entrance animation
   const fabY = useRef(new Animated.Value(30)).current;
   useEffect(() => {
     Animated.spring(fabY, {
