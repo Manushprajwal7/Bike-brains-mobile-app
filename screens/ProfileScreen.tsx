@@ -1,5 +1,5 @@
 import { useNavigation } from "@react-navigation/native";
-import React from "react";
+import React, { useState, useRef } from "react";
 import {
   Image,
   SafeAreaView,
@@ -7,6 +7,9 @@ import {
   StyleSheet,
   Text,
   View,
+  Pressable,
+  Alert,
+  Animated,
 } from "react-native";
 import Button from "../components/Button";
 import Chip from "../components/Chip";
@@ -19,6 +22,7 @@ export default function ProfileScreen() {
   const t = useTheme();
   const nav = useNavigation<any>();
   const { user, toggleProfilePrivacy } = useAppStore();
+  const [selectedHeatmapDay, setSelectedHeatmapDay] = useState<number | null>(null);
 
   const verifs: string[] = [];
   if (user.verification.mechanic) verifs.push("Certified Mechanic");
@@ -36,26 +40,78 @@ export default function ProfileScreen() {
     .sort((a, b) => a.dueAt - b.dueAt)
     .slice(0, 3);
 
+  // Enhanced handler functions
+  const handleRecordVideo = () => {
+    Alert.alert(
+      "Record Intro Video",
+      "Choose recording method",
+      [
+        { text: "Camera", onPress: () => Alert.alert("Camera", "Opening camera for video recording...") },
+        { text: "Upload", onPress: () => Alert.alert("Upload", "Opening file picker for video upload...") },
+        { text: "Cancel", style: "cancel" }
+      ]
+    );
+  };
+
+  const handleUploadVideo = () => {
+    Alert.alert("Upload Video", "Select video file from your device...");
+  };
+
+  const handleSettingPress = (setting: string) => {
+    switch (setting) {
+      case "Privacy":
+        nav.navigate("Settings");
+        break;
+      case "Notifications":
+        Alert.alert("Notifications", "Configure your notification preferences");
+        break;
+      case "Appearance":
+        nav.navigate("Settings");
+        break;
+      case "Security":
+        Alert.alert("Security", "Manage your security settings");
+        break;
+    }
+  };
+
+  const handleHeatmapPress = (index: number, value: number) => {
+    setSelectedHeatmapDay(index);
+    const weekDay = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][index % 7];
+    const week = Math.floor(index / 7) + 1;
+    Alert.alert(
+      "Activity Details",
+      `Week ${week}, ${weekDay}\nActivity Level: ${value}/4\nPosts: ${value * 2}\nComments: ${value * 3}\nHelpful votes: ${value * 5}`,
+      [{ text: "View Details", onPress: () => nav.navigate("Achievements") }, { text: "OK" }]
+    );
+  };
+
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: t.colors.background }}>
       <ScrollView contentContainerStyle={{ padding: 16 }}>
         {/* Header: avatar + name + badges + verification */}
         <View style={{ flexDirection: "row", alignItems: "center" }}>
-          <View
+          <Pressable
+            onPress={() => Alert.alert("Profile Photo", "Change profile photo?")}
             style={{
               width: 64,
               height: 64,
               borderRadius: 32,
               backgroundColor: t.colors.surface,
               marginRight: 12,
+              justifyContent: "center",
+              alignItems: "center",
             }}
-          />
+          >
+            <Text style={{ fontSize: 24 }}>📷</Text>
+          </Pressable>
           <View style={{ flex: 1 }}>
-            <Text
-              style={{ color: t.colors.text, fontSize: 22, fontWeight: "800" }}
-            >
-              {user.name}
-            </Text>
+            <Pressable onPress={() => Alert.alert("Edit Name", "Edit your display name")}>
+              <Text
+                style={{ color: t.colors.text, fontSize: 22, fontWeight: "800" }}
+              >
+                {user.name} ✏️
+              </Text>
+            </Pressable>
             <Text style={{ color: t.colors.muted }}>
               Reputation {user.reputation} • {user.badges.length} badges •{" "}
               {user.followers} followers
@@ -80,48 +136,81 @@ export default function ProfileScreen() {
           />
         </View>
 
-        {/* Profile Video Intro placeholder */}
+        {/* Profile Video Intro placeholder - Enhanced */}
         <Text style={sectionTitle(t)}>Intro Video</Text>
         <View style={card(t)}>
-          <Image
-            source={{
-              uri: "https://api.a0.dev/assets/image?text=Profile%20Intro%20Video&aspect=16:9",
-            }}
-            style={{ width: "100%", height: 170, borderRadius: 10 }}
-          />
+          <Pressable onPress={() => Alert.alert("Preview Video", "Playing intro video...")}>
+            <Image
+              source={{
+                uri: "https://api.a0.dev/assets/image?text=Profile%20Intro%20Video&aspect=16:9",
+              }}
+              style={{ width: "100%", height: 170, borderRadius: 10 }}
+            />
+            <View style={{
+              position: "absolute",
+              top: "50%",
+              left: "50%",
+              marginTop: -20,
+              marginLeft: -20,
+              width: 40,
+              height: 40,
+              borderRadius: 20,
+              backgroundColor: "rgba(0,0,0,0.6)",
+              justifyContent: "center",
+              alignItems: "center",
+            }}>
+              <Text style={{ color: "white", fontSize: 20 }}>▶️</Text>
+            </View>
+          </Pressable>
           <Text style={{ color: t.colors.muted, marginTop: 6 }}>
             Up to 30s • Showcase your expertise
           </Text>
           <View style={{ flexDirection: "row", marginTop: 8 }}>
             <View style={{ marginRight: 8 }}>
-              <Button title="Record" variant="secondary" />
+              <Button title="Record" variant="secondary" onPress={handleRecordVideo} />
             </View>
-            <Button title="Upload" variant="ghost" />
+            <Button title="Upload" variant="ghost" onPress={handleUploadVideo} />
           </View>
         </View>
 
-        {/* Achievements showcase */}
-        <Text style={sectionTitle(t)}>Achievements</Text>
+        {/* Achievements showcase - Enhanced */}
+        <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginTop: 16 }}>
+          <Text style={sectionTitle(t)}>Achievements</Text>
+          <Pressable onPress={() => nav.navigate("Achievements")}>
+            <Text style={{ color: t.colors.primary, fontWeight: "600" }}>View All</Text>
+          </Pressable>
+        </View>
         <View style={{ flexDirection: "row", flexWrap: "wrap" }}>
           {user.badges.map((b) => (
-            <Chip key={b} label={b} selected style={{ margin: 6 }} />
+            <Pressable
+              key={b}
+              onPress={() => Alert.alert("Badge Details", `You earned the "${b}" badge for your contributions!`)}
+            >
+              <Chip label={b} selected style={{ margin: 6 }} />
+            </Pressable>
           ))}
         </View>
 
-        {/* Activity heatmap (simple grid) */}
+        {/* Activity heatmap (enhanced interactive) */}
         {user.analytics && (
           <View style={{ marginTop: 16 }}>
-            <Text style={sectionTitle(t)}>Activity</Text>
+            <Text style={sectionTitle(t)}>Activity Heatmap</Text>
+            <Text style={{ color: t.colors.muted, fontSize: 12, marginBottom: 8 }}>
+              Tap any day to see details
+            </Text>
             <View style={{ flexDirection: "row", flexWrap: "wrap" }}>
               {user.analytics.heatmap.map((v, i) => (
-                <View
+                <Pressable
                   key={i}
+                  onPress={() => handleHeatmapPress(i, v)}
                   style={{
                     width: 12,
                     height: 12,
                     margin: 2,
                     borderRadius: 2,
                     backgroundColor: heatColor(t, v),
+                    borderWidth: selectedHeatmapDay === i ? 2 : 0,
+                    borderColor: t.colors.primary,
                   }}
                 />
               ))}
@@ -129,11 +218,18 @@ export default function ProfileScreen() {
           </View>
         )}
 
-        {/* Expertise progress */}
+        {/* Expertise progress - Enhanced */}
         <Text style={sectionTitle(t)}>Expertise</Text>
         <View>
           {user.expertise.map((e) => (
-            <View key={e.category} style={{ marginBottom: 10 }}>
+            <Pressable
+              key={e.category}
+              onPress={() => Alert.alert(
+                `${e.category} Expertise`,
+                `Progress: ${Math.round(e.progress * 100)}%\nLevel: ${e.progress > 0.8 ? "Expert" : e.progress > 0.5 ? "Advanced" : "Intermediate"}\n\nKeep helping others to improve!`
+              )}
+              style={{ marginBottom: 10 }}
+            >
               <View
                 style={{
                   flexDirection: "row",
@@ -148,21 +244,39 @@ export default function ProfileScreen() {
                 </Text>
               </View>
               <ProgressBar progress={e.progress} />
-            </View>
+            </Pressable>
           ))}
         </View>
 
-        {/* Upcoming reminders */}
+        {/* Upcoming reminders - Enhanced */}
         {upcoming.length > 0 && (
           <View style={{ marginTop: 16 }}>
-            <Text style={sectionTitle(t)}>Upcoming Reminders</Text>
+            <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
+              <Text style={sectionTitle(t)}>Upcoming Reminders</Text>
+              <Pressable onPress={() => nav.navigate("Reminders")}>
+                <Text style={{ color: t.colors.primary, fontWeight: "600" }}>View All</Text>
+              </Pressable>
+            </View>
             {upcoming.map((r) => (
-              <View
+              <Pressable
                 key={r.id}
+                onPress={() => Alert.alert(
+                  "Reminder Details",
+                  `${r.title}\nVehicle: ${r.vehicle}\nDue: ${new Date(r.dueAt).toLocaleDateString()}`,
+                  [
+                    { text: "Mark Complete", onPress: () => Alert.alert("Completed", "Reminder marked as complete!") },
+                    { text: "Snooze", onPress: () => Alert.alert("Snoozed", "Reminder snoozed for 1 week") },
+                    { text: "OK" }
+                  ]
+                )}
                 style={{
                   flexDirection: "row",
                   justifyContent: "space-between",
-                  paddingVertical: 6,
+                  paddingVertical: 8,
+                  paddingHorizontal: 4,
+                  borderRadius: 8,
+                  backgroundColor: t.colors.surface,
+                  marginVertical: 4,
                 }}
               >
                 <Text style={{ color: t.colors.text }}>
@@ -171,16 +285,29 @@ export default function ProfileScreen() {
                 <Text style={{ color: t.colors.muted }}>
                   {new Date(r.dueAt).toLocaleDateString()}
                 </Text>
-              </View>
+              </Pressable>
             ))}
           </View>
         )}
 
-        {/* Garage */}
+        {/* Garage - Enhanced */}
         <Text style={sectionTitle(t)}>Garage</Text>
         <View>
           {user.vehicles.map((v) => (
-            <View key={v.id} style={card(t)}>
+            <Pressable
+              key={v.id}
+              onPress={() => Alert.alert(
+                `${v.make} ${v.model}`,
+                "What would you like to do?",
+                [
+                  { text: "View Details", onPress: () => nav.navigate("VehicleRegistration", { vehicleId: v.id }) },
+                  { text: "Add Maintenance", onPress: () => Alert.alert("Add Maintenance", "Record new maintenance...") },
+                  { text: "Set Reminder", onPress: () => nav.navigate("Reminders", { vehicleId: v.id }) },
+                  { text: "Cancel", style: "cancel" }
+                ]
+              )}
+              style={card(t)}
+            >
               {v.imageUrl ? (
                 <Image
                   source={{ uri: v.imageUrl }}
@@ -259,21 +386,25 @@ export default function ProfileScreen() {
                   </Text>
                   <ScrollView horizontal showsHorizontalScrollIndicator={false}>
                     {v.documents.map((d) => (
-                      <Image
+                      <Pressable
                         key={d.id}
-                        source={{ uri: d.url }}
-                        style={{
-                          width: 120,
-                          height: 80,
-                          borderRadius: 8,
-                          marginRight: 8,
-                        }}
-                      />
+                        onPress={() => Alert.alert("Document", `Opening ${d.name || "document"}...`)}
+                      >
+                        <Image
+                          source={{ uri: d.url }}
+                          style={{
+                            width: 120,
+                            height: 80,
+                            borderRadius: 8,
+                            marginRight: 8,
+                          }}
+                        />
+                      </Pressable>
                     ))}
                   </ScrollView>
                 </View>
               )}
-            </View>
+            </Pressable>
           ))}
         </View>
         <View style={{ flexDirection: "row", marginBottom: 8 }}>
@@ -291,28 +422,40 @@ export default function ProfileScreen() {
           />
         </View>
 
-        {/* Social */}
+        {/* Social - Enhanced */}
         <Text style={sectionTitle(t)}>Social</Text>
         <View style={{ flexDirection: "row", marginBottom: 8 }}>
-          <View style={statPill(t)}>
+          <Pressable
+            onPress={() => Alert.alert("Following", "View people you follow...")}
+            style={statPill(t)}
+          >
             <Text style={statPillText(t)}>{user.following}</Text>
             <Text style={{ color: t.colors.muted }}>Following</Text>
-          </View>
-          <View style={statPill(t)}>
+          </Pressable>
+          <Pressable
+            onPress={() => Alert.alert("Followers", "View your followers...")}
+            style={statPill(t)}
+          >
             <Text style={statPillText(t)}>{user.followers}</Text>
             <Text style={{ color: t.colors.muted }}>Followers</Text>
-          </View>
-          <View style={statPill(t)}>
+          </Pressable>
+          <Pressable
+            onPress={() => Alert.alert("Reputation", `Your reputation score: ${user.reputation}\n\nEarn more by helping others!`)}
+            style={statPill(t)}
+          >
             <Text style={statPillText(t)}>{user.reputation}</Text>
             <Text style={{ color: t.colors.muted }}>Reputation</Text>
-          </View>
+          </Pressable>
         </View>
 
-        {/* Professional */}
+        {/* Professional - Enhanced */}
         {user.services && (
           <View>
             <Text style={sectionTitle(t)}>Professional</Text>
-            <View style={card(t)}>
+            <Pressable
+              onPress={() => Alert.alert("Service Profile", "Manage your professional services")}
+              style={card(t)}
+            >
               <Text
                 style={{
                   color: t.colors.text,
@@ -362,71 +505,91 @@ export default function ProfileScreen() {
               </Text>
               <ScrollView horizontal showsHorizontalScrollIndicator={false}>
                 {user.services.portfolio.map((u, i) => (
-                  <Image
+                  <Pressable
                     key={i}
-                    source={{ uri: u }}
-                    style={{
-                      width: 160,
-                      height: 100,
-                      borderRadius: 8,
-                      marginRight: 8,
-                    }}
-                  />
+                    onPress={() => Alert.alert("Portfolio Item", "Viewing work example...")}
+                  >
+                    <Image
+                      source={{ uri: u }}
+                      style={{
+                        width: 160,
+                        height: 100,
+                        borderRadius: 8,
+                        marginRight: 8,
+                      }}
+                    />
+                  </Pressable>
                 ))}
               </ScrollView>
-            </View>
+            </Pressable>
           </View>
         )}
 
-        {/* Analytics */}
+        {/* Analytics - Enhanced */}
         {user.analytics && (
           <View>
             <Text style={sectionTitle(t)}>Analytics</Text>
             <View style={{ flexDirection: "row" }}>
-              <View style={card(t)}>
+              <Pressable
+                onPress={() => Alert.alert("Views", `Total profile views: ${user.analytics.views.toLocaleString()}`)}
+                style={card(t)}
+              >
                 <Text style={{ color: t.colors.text, fontWeight: "800" }}>
                   Views
                 </Text>
                 <Text style={{ color: t.colors.muted, fontSize: 18 }}>
                   {user.analytics.views.toLocaleString()}
                 </Text>
-              </View>
-              <View style={card(t)}>
+              </Pressable>
+              <Pressable
+                onPress={() => Alert.alert("Interactions", `Total interactions: ${user.analytics.interactions.toLocaleString()}`)}
+                style={card(t)}
+              >
                 <Text style={{ color: t.colors.text, fontWeight: "800" }}>
                   Interactions
                 </Text>
                 <Text style={{ color: t.colors.muted, fontSize: 18 }}>
                   {user.analytics.interactions.toLocaleString()}
                 </Text>
-              </View>
-              <View style={card(t)}>
+              </Pressable>
+              <Pressable
+                onPress={() => Alert.alert("Problems Solved", `You've helped solve ${user.analytics.solved.toLocaleString()} problems!`)}
+                style={card(t)}
+              >
                 <Text style={{ color: t.colors.text, fontWeight: "800" }}>
                   Solved
                 </Text>
                 <Text style={{ color: t.colors.muted, fontSize: 18 }}>
                   {user.analytics.solved.toLocaleString()}
                 </Text>
-              </View>
+              </Pressable>
             </View>
           </View>
         )}
 
-        {/* Settings shortcuts */}
+        {/* Settings shortcuts - Enhanced Interactive */}
         <Text style={sectionTitle(t)}>Settings</Text>
         {["Privacy", "Notifications", "Appearance", "Security"].map((s) => (
-          <View
+          <Pressable
             key={s}
-            style={{
-              backgroundColor: t.colors.card,
-              borderRadius: 12,
-              padding: 12,
-              marginTop: 8,
-              borderWidth: 1,
-              borderColor: t.colors.border,
-            }}
+            onPress={() => handleSettingPress(s)}
+            style={({ pressed }) => [
+              {
+                backgroundColor: pressed ? t.colors.surface : t.colors.card,
+                borderRadius: 12,
+                padding: 12,
+                marginTop: 8,
+                borderWidth: 1,
+                borderColor: t.colors.border,
+                flexDirection: "row",
+                justifyContent: "space-between",
+                alignItems: "center",
+              },
+            ]}
           >
             <Text style={{ color: t.colors.text }}>{s}</Text>
-          </View>
+            <Text style={{ color: t.colors.muted, fontSize: 18 }}>›</Text>
+          </Pressable>
         ))}
         <View style={{ flexDirection: "row", marginTop: 8 }}>
           <View style={{ marginRight: 8 }}>
