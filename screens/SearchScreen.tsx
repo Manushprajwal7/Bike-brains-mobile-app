@@ -8,6 +8,7 @@ import {
   StyleSheet,
   Text,
   View,
+  Alert,
 } from "react-native";
 import BottomSheet from "../components/BottomSheet";
 import Button from "../components/Button";
@@ -21,6 +22,22 @@ const vehicleTypes = ["Motorcycle", "Car", "EV"];
 const categories = ["Engine", "Electrical", "Suspension", "Brakes"];
 const status = ["Solved", "Unsolved"];
 const trending = ["#chainNoise", "#oilChange", "#trackday", "#winterTires"];
+
+// Mock search results
+const generateSearchResults = (query: string, filters: any) => {
+  const results = [
+    { title: "Brake squeal at low speeds", type: "Post", author: "MechPro", solved: true },
+    { title: "Chain noise after cleaning", type: "Post", author: "BikeRider", solved: false },
+    { title: "Oil change interval MT-07", type: "Tutorial", author: "YamahaExpert", solved: true },
+    { title: "Track day preparation checklist", type: "Guide", author: "TrackMaster", solved: true },
+    { title: "Winter tire recommendations", type: "Discussion", author: "ColdRider", solved: false },
+  ];
+  
+  return results.filter(r => 
+    r.title.toLowerCase().includes(query.toLowerCase()) ||
+    query === ""
+  );
+};
 
 export default function SearchScreen() {
   const t = useTheme();
@@ -36,6 +53,8 @@ export default function SearchScreen() {
   } = useAppStore();
 
   const [query, setQuery] = useState("");
+  const [searchResults, setSearchResults] = useState<any[]>([]);
+  const [showResults, setShowResults] = useState(false);
   const [filters, setFilters] = useState({
     vehicle: "Motorcycle",
     category: "Engine",
@@ -71,16 +90,90 @@ export default function SearchScreen() {
   function onSelectSuggestion(s: string) {
     setQuery(s);
     addSearchHistory(s);
+    performSearch(s);
   }
 
   function onRunSearch() {
     addSearchHistory(query);
-    // Navigate to a results screen in future; for now keep on page
+    performSearch(query);
+  }
+
+  function performSearch(searchQuery: string = query) {
+    const results = generateSearchResults(searchQuery, filters);
+    setSearchResults(results);
+    setShowResults(true);
+    Alert.alert("Search Complete", `Found ${results.length} results for "${searchQuery}"`);
   }
 
   function onSaveSearch(notify: boolean) {
     saveSearch({ query, filters, notify });
+    Alert.alert("Search Saved", notify ? "You'll get alerts for new results" : "Search saved successfully");
   }
+
+  // Enhanced handler functions
+  const handleTrendingClick = (tag: string) => {
+    const cleanTag = tag.replace("#", "");
+    setQuery(cleanTag);
+    addSearchHistory(cleanTag);
+    performSearch(cleanTag);
+  };
+
+  const handleExploreCardPress = (card: any) => {
+    switch (card.title) {
+      case "Expert Spotlight: Engine Guru":
+        Alert.alert(
+          "Expert Spotlight",
+          "Featured expert this week: Mike the Engine Guru\n\n• 15 years experience\n• 2,340 problems solved\n• Specializes in performance tuning",
+          [
+            { text: "View Profile", onPress: () => nav.navigate("Profile") },
+            { text: "Ask Question", onPress: () => nav.navigate("Post") },
+            { text: "OK" }
+          ]
+        );
+        break;
+      case "Weekly Challenge: Brake Bleed":
+        Alert.alert(
+          "Weekly Challenge",
+          "This week's challenge: Perfect Brake Bleeding\n\n• Share your technique\n• Vote on best methods\n• Win exclusive badges",
+          [
+            { text: "Join Challenge", onPress: () => nav.navigate("Post") },
+            { text: "View Entries", onPress: () => performSearch("brake bleed") },
+            { text: "OK" }
+          ]
+        );
+        break;
+      case "Seasonal: Winter Prep":
+        Alert.alert(
+          "Winter Preparation",
+          "Get your bike ready for winter:\n\n• Battery maintenance\n• Fuel stabilizer\n• Storage tips\n• Cold weather riding",
+          [
+            { text: "View Guide", onPress: () => performSearch("winter preparation") },
+            { text: "Ask Expert", onPress: () => nav.navigate("LiveHelp") },
+            { text: "OK" }
+          ]
+        );
+        break;
+    }
+  };
+
+  const handleVisualSearchMode = (mode: string) => {
+    switch (mode) {
+      case "camera":
+        Alert.alert("Camera Search", "Opening camera to identify parts...", [
+          { text: "Take Photo", onPress: () => Alert.alert("Camera", "Photo taken! Analyzing...") }
+        ]);
+        break;
+      case "upload":
+        Alert.alert("Upload Search", "Select image from gallery to identify parts...");
+        break;
+      case "barcode":
+        Alert.alert("Barcode Scanner", "Scanning barcodes for part information...");
+        break;
+      case "qr":
+        Alert.alert("QR Scanner", "Scanning QR codes for quick access...");
+        break;
+    }
+  };
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: t.colors.background }}>
@@ -116,33 +209,34 @@ export default function SearchScreen() {
           </View>
         </View>
 
-        {/* Visual search shortcuts */}
+        {/* Enhanced visual search shortcuts */}
         <View style={styles.rowWrap}>
           <Chip
             label="Camera"
-            onPress={() => nav.navigate("VisualSearch", { mode: "camera" })}
+            onPress={() => handleVisualSearchMode("camera")}
             style={{ margin: 6 }}
           />
           <Chip
             label="Upload"
-            onPress={() => nav.navigate("VisualSearch", { mode: "upload" })}
+            onPress={() => handleVisualSearchMode("upload")}
             style={{ margin: 6 }}
           />
           <Chip
             label="Barcode"
-            onPress={() => nav.navigate("VisualSearch", { mode: "barcode" })}
+            onPress={() => handleVisualSearchMode("barcode")}
             style={{ margin: 6 }}
           />
           <Chip
             label="QR"
-            onPress={() => nav.navigate("VisualSearch", { mode: "qr" })}
+            onPress={() => handleVisualSearchMode("qr")}
             style={{ margin: 6 }}
           />
           <Chip
             label="Voice"
-            onPress={() =>
-              setQuery("why is my front brake squeaking at low speed?")
-            }
+            onPress={() => {
+              setQuery("why is my front brake squeaking at low speed?");
+              Alert.alert("Voice Search", "Voice input: 'why is my front brake squeaking at low speed?'");
+            }}
             style={{ margin: 6 }}
           />
         </View>
@@ -153,6 +247,8 @@ export default function SearchScreen() {
           onChangeText={setQuery}
           onSubmitEditing={onRunSearch}
         />
+        
+        {/* Enhanced suggestions */}
         {suggestions.length ? (
           <View
             style={{
@@ -167,7 +263,13 @@ export default function SearchScreen() {
                 key={s}
                 onPress={() => onSelectSuggestion(s)}
                 style={({ pressed }) => [
-                  { paddingVertical: 8, opacity: pressed ? 0.6 : 1 },
+                  { 
+                    paddingVertical: 8, 
+                    paddingHorizontal: 4,
+                    borderRadius: 6,
+                    opacity: pressed ? 0.6 : 1,
+                    backgroundColor: pressed ? t.colors.surface : "transparent",
+                  },
                 ]}
               >
                 <Text style={{ color: t.colors.text }}>{s}</Text>
@@ -175,6 +277,46 @@ export default function SearchScreen() {
             ))}
           </View>
         ) : null}
+
+        {/* Search Results */}
+        {showResults && searchResults.length > 0 && (
+          <View style={{ marginTop: 16 }}>
+            <Text style={styles.section}>Search Results ({searchResults.length})</Text>
+            {searchResults.map((result, index) => (
+              <Pressable
+                key={index}
+                onPress={() => Alert.alert("Open Result", `Opening: ${result.title}`)}
+                style={{
+                  backgroundColor: t.colors.card,
+                  borderRadius: 12,
+                  padding: 12,
+                  marginTop: 8,
+                  flexDirection: "row",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                }}
+              >
+                <View style={{ flex: 1 }}>
+                  <Text style={{ color: t.colors.text, fontWeight: "700" }}>
+                    {result.title}
+                  </Text>
+                  <Text style={{ color: t.colors.muted }}>
+                    {result.type} by {result.author}
+                  </Text>
+                </View>
+                <View style={{ alignItems: "center" }}>
+                  <Text style={{ 
+                    color: result.solved ? t.colors.success : t.colors.warning,
+                    fontSize: 12,
+                    fontWeight: "600"
+                  }}>
+                    {result.solved ? "✓ SOLVED" : "OPEN"}
+                  </Text>
+                </View>
+              </Pressable>
+            ))}
+          </View>
+        )}
 
         {/* Quick filters */}
         <Text style={styles.section}>Filters</Text>
@@ -254,7 +396,10 @@ export default function SearchScreen() {
                 <Chip
                   key={q}
                   label={q}
-                  onPress={() => setQuery(q)}
+                  onPress={() => {
+                    setQuery(q);
+                    performSearch(q);
+                  }}
                   style={{ margin: 6 }}
                 />
               ))}
@@ -280,7 +425,14 @@ export default function SearchScreen() {
                   alignItems: "center",
                 }}
               >
-                <View style={{ flex: 1, paddingRight: 8 }}>
+                <Pressable
+                  style={{ flex: 1, paddingRight: 8 }}
+                  onPress={() => {
+                    setQuery(s.query);
+                    setFilters(s.filters);
+                    performSearch(s.query);
+                  }}
+                >
                   <Text style={{ color: t.colors.text, fontWeight: "700" }}>
                     {s.query}
                   </Text>
@@ -293,7 +445,7 @@ export default function SearchScreen() {
                       .slice(0, 4)
                       .join("  ")}
                   </Text>
-                </View>
+                </Pressable>
                 <View style={{ flexDirection: "row", alignItems: "center" }}>
                   <Pressable
                     onPress={() => toggleSavedSearchNotify(s.id)}
@@ -316,14 +468,33 @@ export default function SearchScreen() {
           </View>
         ) : null}
 
-        {/* Discovery */}
+        {/* Enhanced Discovery - Interactive trending */}
         <Text style={styles.section}>Trending</Text>
-        {trending.map((tag) => (
-          <Text key={tag} style={{ color: t.colors.muted, marginBottom: 8 }}>
-            {tag}
-          </Text>
-        ))}
+        <View style={styles.rowWrap}>
+          {trending.map((tag) => (
+            <Pressable
+              key={tag}
+              onPress={() => handleTrendingClick(tag)}
+              style={({ pressed }) => [
+                {
+                  backgroundColor: pressed ? t.colors.surface : t.colors.card,
+                  paddingVertical: 6,
+                  paddingHorizontal: 12,
+                  borderRadius: 8,
+                  margin: 4,
+                  borderWidth: 1,
+                  borderColor: t.colors.border,
+                }
+              ]}
+            >
+              <Text style={{ color: t.colors.text, fontWeight: "600" }}>
+                {tag}
+              </Text>
+            </Pressable>
+          ))}
+        </View>
 
+        {/* Enhanced Explore - Interactive cards */}
         <Text style={styles.section}>Explore</Text>
         <ScrollView
           horizontal
@@ -338,7 +509,7 @@ export default function SearchScreen() {
             <Pressable
               key={c.title}
               style={{ width: 240, marginRight: 12 }}
-              onPress={() => {}}
+              onPress={() => handleExploreCardPress(c)}
             >
               <Image
                 source={{
@@ -366,6 +537,7 @@ export default function SearchScreen() {
           ))}
         </ScrollView>
 
+        {/* Enhanced Parts Finder */}
         <Text style={styles.section}>Parts Finder</Text>
         <View
           style={{
@@ -380,10 +552,19 @@ export default function SearchScreen() {
             onChangeText={setQuery}
           />
           <View style={{ height: 8 }} />
-          <Button
-            title="Compare Prices"
-            onPress={() => nav.navigate("Marketplace")}
-          />
+          <View style={{ flexDirection: "row" }}>
+            <View style={{ flex: 1, marginRight: 8 }}>
+              <Button
+                title="Compare Prices"
+                onPress={() => nav.navigate("Marketplace")}
+              />
+            </View>
+            <Button
+              title="Search Parts"
+              variant="secondary"
+              onPress={() => performSearch(query + " parts")}
+            />
+          </View>
         </View>
       </ScrollView>
 
