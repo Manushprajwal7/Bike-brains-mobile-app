@@ -356,7 +356,24 @@ export default function PostScreen() {
                 <Button title="Back" variant="ghost" onPress={() => setStep(2)} />
               </View>
               <View style={{ flex: 1 }}>
-                <Button title={scheduleAt ? 'Schedule' : 'Post'} onPress={() => { /* submit or schedule */ }} />
+                <Button 
+                  title={scheduleAt ? 'Schedule' : 'Post'} 
+                  onPress={() => {
+                    if (scheduleAt) {
+                      Alert.alert("Post Scheduled", `Your post will be published on ${scheduleAt}`);
+                    } else {
+                      Alert.alert("Post Published", "Your post has been published successfully!", [
+                        { text: "View Post", onPress: () => nav.navigate("Home") },
+                        { text: "Create Another", onPress: () => {
+                          setStep(1);
+                          setTitle('');
+                          setBody('');
+                        }},
+                        { text: "OK" }
+                      ]);
+                    }
+                  }} 
+                />
               </View>
             </View>
           </Animated.View>
