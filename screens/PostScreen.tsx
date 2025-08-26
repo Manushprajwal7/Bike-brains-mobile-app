@@ -18,6 +18,7 @@ const tags = ['Engine', 'Electrical', 'Suspension', 'Brakes', 'Body', 'Tires'];
 
 export default function PostScreen() {
   const t = useTheme();
+  const nav = useNavigation<any>();
   const [step, setStep] = useState(1);
   const [kind, setKind] = useState('Question');
   const [selectedTags, setSelectedTags] = useState<string[]>(['Engine']);
