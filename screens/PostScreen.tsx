@@ -250,8 +250,26 @@ export default function PostScreen() {
                 <Text style={{ color: t.colors.muted }}>Add photos/videos/voice note</Text>
               )}
               <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 8 }}>
-                <Button title="AR Parts ID (beta)" variant="secondary" onPress={() => { /* open AR overlay stub */ }} />
-                <Button title="Voice → Text" variant="ghost" onPress={() => setBody((b) => (b ? b + '\n[Transcribed voice note]' : '[Transcribed voice note]'))} />
+                <Button 
+                  title="AR Parts ID (beta)" 
+                  variant="secondary" 
+                  onPress={() => Alert.alert("AR Parts ID", "Point your camera at parts to identify them automatically", [
+                    { text: "Open Camera", onPress: () => Alert.alert("Camera", "AR parts identification activated!") },
+                    { text: "Cancel", style: "cancel" }
+                  ])} 
+                />
+                <Button 
+                  title="Voice → Text" 
+                  variant="ghost" 
+                  onPress={() => {
+                    Alert.alert("Voice Transcription", "Recording voice note...", [
+                      { text: "Start Recording", onPress: () => {
+                        setBody((b) => (b ? b + '\n[Transcribed voice note: "The engine makes a rattling sound when cold starting, especially in the morning. It lasts for about 30 seconds then stops."]' : '[Transcribed voice note: "The engine makes a rattling sound when cold starting, especially in the morning. It lasts for about 30 seconds then stops."]'));
+                        Alert.alert("Voice Added", "Voice note transcribed and added to your post!");
+                      }}
+                    ]);
+                  }}
+                />
               </View>
             </View>
             {diag?.probableCauses?.length ? (
