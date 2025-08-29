@@ -35,11 +35,19 @@ export default function Input({ label, error, style, ...props }: InputProps) {
         style={[
           styles.input,
           {
-            borderColor: t.colors.border,
+            borderColor: '#000000',
+            borderWidth: 2,
             backgroundColor: t.colors.card,
-            color: t.colors.text,
-            borderRadius: t.radius.md,
+            color: '#000000',
+            borderRadius: 4,
             fontSize: baseSize,
+            fontWeight: '600',
+            shadowColor: '#000000',
+            shadowOffset: { width: 3, height: 3 },
+            shadowOpacity: 0.8,
+            shadowRadius: 0,
+            elevation: 5,
+            transform: [{ rotate: `${(Math.random() * 0.5 - 0.25).toFixed(2)}deg` }],
           },
           style,
         ]}

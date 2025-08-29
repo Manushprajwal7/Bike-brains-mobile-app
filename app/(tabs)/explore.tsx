@@ -1,5 +1,9 @@
 import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import { Platform, StyleSheet, View } from 'react-native';
+import { useRouter } from 'expo-router';
+
+import Button from '@/components/Button';
+import { navigateTo } from '@/lib/navigation';
 
 import { Collapsible } from '@/components/Collapsible';
 import { ExternalLink } from '@/components/ExternalLink';
@@ -7,91 +11,109 @@ import ParallaxScrollView from '@/components/ParallaxScrollView';
 import { ThemedText } from '@/components/ThemedText';
 import { ThemedView } from '@/components/ThemedView';
 import { IconSymbol } from '@/components/ui/IconSymbol';
+import { useTheme } from '@/lib/theme';
 
-export default function TabTwoScreen() {
+export default function ExploreScreen() {
+  const router = useRouter();
+  const t = useTheme();
+  
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#D0D0D0', dark: '#353636' }}
-      headerImage={
-        <IconSymbol
-          size={310}
-          color="#808080"
-          name="chevron.left.forwardslash.chevron.right"
-          style={styles.headerImage}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Explore</ThemedText>
+    <ParallaxScrollView>
+      <ThemedView style={styles.titleContainer} brutalism asymmetric>
+        <ThemedText type="brutalist-title">Explore</ThemedText>
       </ThemedView>
-      <ThemedText>This app includes example code to help you get started.</ThemedText>
-      <Collapsible title="File-based routing">
+      <ThemedText style={styles.introText}>This app includes example code to help you get started.</ThemedText>
+      <ThemedView style={styles.collapsibleContainer} brutalism asymmetric>
+        <ThemedText type="brutalist">Motorcycle Groups</ThemedText>
         <ThemedText>
-          This app has two screens:{' '}
-          <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> and{' '}
-          <ThemedText type="defaultSemiBold">app/(tabs)/explore.tsx</ThemedText>
+          Join motorcycle groups in your area to connect with fellow riders, participate in group rides, and share your passion for motorcycles.
         </ThemedText>
+        <View style={styles.buttonContainer}>
+          <Button 
+            title="Browse Groups" 
+            onPress={() => navigateTo('/GroupsScreen')}
+            variant="primary"
+            style={styles.button}
+          />
+        </View>
+      </ThemedView>
+      <ThemedView style={[styles.collapsibleContainer, { backgroundColor: t.colors.secondary }]} brutalism asymmetric>
+        <ThemedText type="brutalist">Marketplace</ThemedText>
         <ThemedText>
-          The layout file in <ThemedText type="defaultSemiBold">app/(tabs)/_layout.tsx</ThemedText>{' '}
-          sets up the tab navigator.
+          Buy and sell motorcycle parts, accessories, and gear in our community marketplace.
         </ThemedText>
-        <ExternalLink href="https://docs.expo.dev/router/introduction">
-          <ThemedText type="link">Learn more</ThemedText>
-        </ExternalLink>
-      </Collapsible>
-      <Collapsible title="Android, iOS, and web support">
+        <View style={styles.buttonContainer}>
+          <Button 
+            title="Visit Marketplace" 
+            onPress={() => navigateTo('/MarketplaceScreen')}
+            variant="secondary"
+            style={styles.button}
+          />
+        </View>
+      </ThemedView>
+      <ThemedView style={[styles.collapsibleContainer, { backgroundColor: t.colors.card }]} brutalism asymmetric>
+        <ThemedText type="brutalist">Achievements</ThemedText>
         <ThemedText>
-          You can open this project on Android, iOS, and the web. To open the web version, press{' '}
-          <ThemedText type="defaultSemiBold">w</ThemedText> in the terminal running this project.
+          Track your riding achievements and earn badges for completing challenges.
         </ThemedText>
-      </Collapsible>
-      <Collapsible title="Images">
+        <View style={styles.buttonContainer}>
+          <Button 
+            title="View Achievements" 
+            onPress={() => navigateTo('/AchievementsScreen')}
+            variant="ghost"
+            style={styles.button}
+          />
+        </View>
+      </ThemedView>
+      <ThemedView style={[styles.collapsibleContainer, { backgroundColor: t.colors.primary }]} brutalism asymmetric>
+        <ThemedText type="brutalist">OBD Helper</ThemedText>
+        <ThemedText style={{ color: t.mode === 'dark' ? '#FFFFFF' : '#000000' }}>
+          Connect to your motorcycle's OBD port to diagnose issues and monitor performance.
+        </ThemedText>
+        <View style={styles.buttonContainer}>
+          <Button 
+            title="Launch OBD Helper" 
+            onPress={() => navigateTo('/OBDHelperScreen')}
+            variant="primary"
+            style={styles.button}
+          />
+        </View>
+      </ThemedView>
+      <ThemedView style={[styles.collapsibleContainer, { backgroundColor: t.colors.secondary }]} brutalism asymmetric>
+        <ThemedText type="brutalist">Visual Search</ThemedText>
         <ThemedText>
-          For static images, you can use the <ThemedText type="defaultSemiBold">@2x</ThemedText> and{' '}
-          <ThemedText type="defaultSemiBold">@3x</ThemedText> suffixes to provide files for
-          different screen densities
+          Take a picture of a motorcycle part to identify it and find replacement parts.
         </ThemedText>
-        <Image source={require('@/assets/images/react-logo.png')} style={{ alignSelf: 'center' }} />
-        <ExternalLink href="https://reactnative.dev/docs/images">
-          <ThemedText type="link">Learn more</ThemedText>
-        </ExternalLink>
-      </Collapsible>
-      <Collapsible title="Custom fonts">
+        <View style={styles.buttonContainer}>
+          <Button 
+            title="Open Visual Search" 
+            onPress={() => navigateTo('/VisualSearchScreen')}
+            variant="secondary"
+            style={styles.button}
+          />
+        </View>
+      </ThemedView>
+      <ThemedView style={[styles.collapsibleContainer, { backgroundColor: t.colors.card }]} brutalism asymmetric>
+        <ThemedText type="brutalist">Help & Support</ThemedText>
         <ThemedText>
-          Open <ThemedText type="defaultSemiBold">app/_layout.tsx</ThemedText> to see how to load{' '}
-          <ThemedText style={{ fontFamily: 'SpaceMono' }}>
-            custom fonts such as this one.
-          </ThemedText>
+          Get help with your motorcycle or the app. Connect with our support team or community experts.
         </ThemedText>
-        <ExternalLink href="https://docs.expo.dev/versions/latest/sdk/font">
-          <ThemedText type="link">Learn more</ThemedText>
-        </ExternalLink>
-      </Collapsible>
-      <Collapsible title="Light and dark mode components">
-        <ThemedText>
-          This template has light and dark mode support. The{' '}
-          <ThemedText type="defaultSemiBold">useColorScheme()</ThemedText> hook lets you inspect
-          what the user&apos;s current color scheme is, and so you can adjust UI colors accordingly.
-        </ThemedText>
-        <ExternalLink href="https://docs.expo.dev/develop/user-interface/color-themes/">
-          <ThemedText type="link">Learn more</ThemedText>
-        </ExternalLink>
-      </Collapsible>
-      <Collapsible title="Animations">
-        <ThemedText>
-          This template includes an example of an animated component. The{' '}
-          <ThemedText type="defaultSemiBold">components/HelloWave.tsx</ThemedText> component uses
-          the powerful <ThemedText type="defaultSemiBold">react-native-reanimated</ThemedText>{' '}
-          library to create a waving hand animation.
-        </ThemedText>
-        {Platform.select({
-          ios: (
-            <ThemedText>
-              The <ThemedText type="defaultSemiBold">components/ParallaxScrollView.tsx</ThemedText>{' '}
-              component provides a parallax effect for the header image.
-            </ThemedText>
-          ),
-        })}
-      </Collapsible>
+        <View style={styles.buttonContainer}>
+          <Button 
+            title="Get Help" 
+            onPress={() => navigateTo('/HelpSupportScreen')}
+            variant="ghost"
+            style={styles.button}
+          />
+          
+          <Button 
+            title="Live Chat Support" 
+            onPress={() => navigateTo('/LiveHelpScreen')}
+            variant="primary"
+            style={styles.button}
+          />
+        </View>
+      </ThemedView>
     </ParallaxScrollView>
   );
 }
@@ -105,6 +127,28 @@ const styles = StyleSheet.create({
   },
   titleContainer: {
     flexDirection: 'row',
+    alignItems: 'center',
     gap: 8,
+    marginBottom: 24,
+    padding: 16,
+  },
+  introText: {
+    marginBottom: 16,
+    marginHorizontal: 16,
+    fontWeight: '600',
+  },
+  collapsibleContainer: {
+    gap: 12,
+    marginBottom: 24,
+    padding: 16,
+    borderRadius: 8,
+    marginHorizontal: 16,
+  },
+  buttonContainer: {
+    marginTop: 16,
+    gap: 8,
+  },
+  button: {
+    width: '100%',
   },
 });

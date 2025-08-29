@@ -1,55 +1,85 @@
 import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import { Platform, StyleSheet, View } from 'react-native';
+import { useRouter } from 'expo-router';
+
+import Button from '@/components/Button';
+import { navigateTo } from '@/lib/navigation';
 
 import { HelloWave } from '@/components/HelloWave';
 import ParallaxScrollView from '@/components/ParallaxScrollView';
 import { ThemedText } from '@/components/ThemedText';
 import { ThemedView } from '@/components/ThemedView';
+import { useTheme } from '@/lib/theme';
 
 export default function HomeScreen() {
+  const router = useRouter();
+  const t = useTheme();
+
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
+    <ParallaxScrollView>
+      <ThemedView style={styles.titleContainer} brutalism asymmetric>
+        <ThemedText type="brutalist-title">Welcome to BikeBrains!</ThemedText>
         <HelloWave />
       </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
+      
+      <ThemedView style={styles.stepContainer} brutalism asymmetric>
+        <ThemedText type="brutalist">Your Motorcycle Community</ThemedText>
         <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
+          Connect with fellow riders, share your experiences, and get help with your motorcycle maintenance.
         </ThemedText>
+        <View style={styles.buttonContainer}>
+          <Button 
+            title="View Community Posts" 
+            onPress={() => navigateTo('/PostScreen')}
+            variant="primary"
+            style={styles.button}
+          />
+        </View>
       </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 2: Explore</ThemedText>
+      
+      <ThemedView style={[styles.stepContainer, { backgroundColor: t.colors.secondary }]} brutalism asymmetric>
+        <ThemedText type="brutalist">Upcoming Events</ThemedText>
         <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
+          Discover motorcycle events, rides, and meetups in your area.
         </ThemedText>
+        <View style={styles.buttonContainer}>
+          <Button 
+            title="Browse Events" 
+            onPress={() => navigateTo('/EventsScreen')}
+            variant="secondary"
+            style={styles.button}
+          />
+        </View>
       </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
+      
+      <ThemedView style={[styles.stepContainer, { backgroundColor: t.colors.card }]} brutalism asymmetric>
+        <ThemedText type="brutalist">Maintenance Reminders</ThemedText>
         <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
+          Keep track of your motorcycle maintenance schedule and get reminders for upcoming service.
         </ThemedText>
+        <View style={styles.buttonContainer}>
+          <Button 
+            title="View Reminders" 
+            onPress={() => navigateTo('/RemindersScreen')}
+            variant="ghost"
+            style={styles.button}
+          />
+        </View>
+      </ThemedView>
+      
+      <ThemedView style={[styles.stepContainer, { backgroundColor: t.colors.primary }]} brutalism asymmetric>
+        <ThemedText type="brutalist">Register Your Vehicle</ThemedText>
+        <ThemedText style={{ color: t.mode === 'dark' ? '#FFFFFF' : '#000000' }}>
+          Add your motorcycle to your profile to get personalized maintenance tips and connect with other owners.
+        </ThemedText>
+        <View style={styles.buttonContainer}>
+          <Button 
+            title="Register Vehicle" 
+            onPress={() => navigateTo('/VehicleRegistrationScreen')}
+            variant="primary"
+            style={styles.button}
+          />
+        </View>
       </ThemedView>
     </ParallaxScrollView>
   );
@@ -60,10 +90,20 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
+    marginBottom: 24,
+    padding: 16,
   },
   stepContainer: {
-    gap: 8,
-    marginBottom: 8,
+    gap: 12,
+    marginBottom: 24,
+    padding: 16,
+    borderRadius: 8,
+  },
+  buttonContainer: {
+    marginTop: 16,
+  },
+  button: {
+    width: '100%',
   },
   reactLogo: {
     height: 178,

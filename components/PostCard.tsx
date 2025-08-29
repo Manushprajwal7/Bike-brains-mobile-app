@@ -42,13 +42,21 @@ function Badge({ label, color }: { label: string; color: string }) {
     <View
       style={{
         backgroundColor: color,
-        borderRadius: 999,
+        borderRadius: 4,
         paddingHorizontal: 8,
         paddingVertical: 4,
+        borderWidth: 2,
+        borderColor: '#000000',
+        shadowColor: '#000000',
+        shadowOffset: { width: 2, height: 2 },
+        shadowOpacity: 0.8,
+        shadowRadius: 0,
+        elevation: 4,
+        transform: [{ rotate: `${(Math.random() * 1 - 0.5).toFixed(2)}deg` }],
       }}
     >
       <Text
-        style={{ color: t.colors.primaryText, fontSize: 12, fontWeight: "700" }}
+        style={{ color: '#000000', fontSize: 12, fontWeight: "900" }}
       >
         {label}
       </Text>
@@ -201,21 +209,47 @@ function PostCardBase({
       >
         <Pressable
           onPress={() => toggleLike(id)}
-          style={{ marginLeft: 12 }}
+          style={{ 
+            marginLeft: 12,
+            backgroundColor: t.colors.success,
+            padding: 8,
+            borderWidth: 2,
+            borderColor: '#000000',
+            borderRadius: 4,
+            shadowColor: '#000000',
+            shadowOffset: { width: 2, height: 2 },
+            shadowOpacity: 0.8,
+            shadowRadius: 0,
+            elevation: 4,
+            transform: [{ rotate: `${(Math.random() * 1 - 0.5).toFixed(2)}deg` }],
+          }}
           accessibilityRole="button"
           accessibilityLabel="Like post"
         >
-          <Text style={{ color: t.colors.success, fontWeight: "800" }}>
+          <Text style={{ color: '#000000', fontWeight: "900" }}>
             ❤️ Like
           </Text>
         </Pressable>
         <Pressable
           onPress={() => toggleBookmark(id)}
-          style={{ marginLeft: 12 }}
+          style={{ 
+            marginLeft: 12,
+            backgroundColor: t.colors.primary,
+            padding: 8,
+            borderWidth: 2,
+            borderColor: '#000000',
+            borderRadius: 4,
+            shadowColor: '#000000',
+            shadowOffset: { width: 2, height: 2 },
+            shadowOpacity: 0.8,
+            shadowRadius: 0,
+            elevation: 4,
+            transform: [{ rotate: `${(Math.random() * 1 - 0.5).toFixed(2)}deg` }],
+          }}
           accessibilityRole="button"
           accessibilityLabel="Bookmark post"
         >
-          <Text style={{ color: t.colors.primary, fontWeight: "800" }}>
+          <Text style={{ color: '#000000', fontWeight: "900" }}>
             🔖 Save
           </Text>
         </Pressable>
@@ -223,11 +257,24 @@ function PostCardBase({
           onPress={() =>
             showAlert("Reported", "Thanks for keeping the community safe.")
           }
-          style={{ marginLeft: 12 }}
+          style={{ 
+            marginLeft: 12,
+            backgroundColor: t.colors.danger,
+            padding: 8,
+            borderWidth: 2,
+            borderColor: '#000000',
+            borderRadius: 4,
+            shadowColor: '#000000',
+            shadowOffset: { width: 2, height: 2 },
+            shadowOpacity: 0.8,
+            shadowRadius: 0,
+            elevation: 4,
+            transform: [{ rotate: `${(Math.random() * 1 - 0.5).toFixed(2)}deg` }],
+          }}
           accessibilityRole="button"
           accessibilityLabel="Report post"
         >
-          <Text style={{ color: t.colors.danger, fontWeight: "800" }}>
+          <Text style={{ color: '#000000', fontWeight: "900" }}>
             🚩 Report
           </Text>
         </Pressable>
@@ -235,11 +282,17 @@ function PostCardBase({
       <Animated.View
         {...responder.panHandlers}
         style={{
-          transform: [{ translateX }],
+          transform: [{ translateX }, { rotate: `${(Math.random() * 1 - 0.5).toFixed(2)}deg` }],
           backgroundColor: t.colors.card,
           borderRadius: t.radius.lg,
           padding: 12,
-          ...t.shadow.md,
+          borderWidth: 2,
+          borderColor: '#000000',
+          shadowColor: '#000000',
+          shadowOffset: { width: 4, height: 4 },
+          shadowOpacity: 0.8,
+          shadowRadius: 0,
+          elevation: 8,
         }}
       >
         <Pressable
@@ -253,15 +306,16 @@ function PostCardBase({
               <Text
                 style={[
                   styles.author,
-                  { color: t.colors.text, fontSize: 14 * t.typography.scale },
+                  { color: '#000000', fontSize: 14 * t.typography.scale, fontWeight: '800' },
                 ]}
               >
                 {author.name}
               </Text>
               <Text
                 style={{
-                  color: t.colors.muted,
+                  color: '#000000',
                   fontSize: 12 * t.typography.scale,
+                  fontWeight: '600',
                 }}
               >
                 {author.role || "Enthusiast"}
@@ -275,7 +329,15 @@ function PostCardBase({
           <Text
             style={[
               styles.title,
-              { color: t.colors.text, fontSize: 16 * t.typography.scale },
+              { 
+                color: '#000000', 
+                fontSize: 16 * t.typography.scale,
+                fontWeight: '900',
+                marginVertical: 8,
+                textShadowColor: 'rgba(0, 0, 0, 0.2)',
+                textShadowOffset: { width: 1, height: 1 },
+                textShadowRadius: 0
+              },
             ]}
           >
             {title}
@@ -284,9 +346,15 @@ function PostCardBase({
             <Text
               numberOfLines={2}
               style={{
-                color: t.colors.muted,
-                marginBottom: 8,
+                color: '#000000',
+                marginBottom: 12,
                 fontSize: 13 * t.typography.scale,
+                fontWeight: '600',
+                backgroundColor: t.colors.background,
+                padding: 8,
+                borderWidth: 1,
+                borderColor: '#000000',
+                borderRadius: 4,
               }}
             >
               {body}

@@ -6,13 +6,18 @@ import { ThemedView } from '@/components/ThemedView';
 import { IconSymbol } from '@/components/ui/IconSymbol';
 import { Colors } from '@/constants/Colors';
 import { useColorScheme } from '@/hooks/useColorScheme';
+import { useTheme } from '@/lib/theme';
 
 export function Collapsible({ children, title }: PropsWithChildren & { title: string }) {
   const [isOpen, setIsOpen] = useState(false);
-  const theme = useColorScheme() ?? 'light';
+  const colorScheme = useColorScheme() ?? 'light';
+  const t = useTheme();
+  
+  // Generate a slight random rotation for the asymmetric Neo-Brutalism style
+  const rotation = ((Math.random() * 1) - 0.5);
 
   return (
-    <ThemedView>
+    <ThemedView style={styles.container} brutalism asymmetric>
       <TouchableOpacity
         style={styles.heading}
         onPress={() => setIsOpen((value) => !value)}
@@ -20,12 +25,19 @@ export function Collapsible({ children, title }: PropsWithChildren & { title: st
         <IconSymbol
           name="chevron.right"
           size={18}
-          weight="medium"
-          color={theme === 'light' ? Colors.light.icon : Colors.dark.icon}
-          style={{ transform: [{ rotate: isOpen ? '90deg' : '0deg' }] }}
+          weight="bold"
+          color="#000000"
+          style={{ 
+            transform: [{ rotate: isOpen ? '90deg' : '0deg' }],
+            backgroundColor: isOpen ? t.colors.primary : 'transparent',
+            padding: 4,
+            borderRadius: 4,
+            borderWidth: isOpen ? 2 : 0,
+            borderColor: '#000000',
+          }}
         />
 
-        <ThemedText type="defaultSemiBold">{title}</ThemedText>
+        <ThemedText type="brutalist">{title}</ThemedText>
       </TouchableOpacity>
       {isOpen && <ThemedView style={styles.content}>{children}</ThemedView>}
     </ThemedView>
@@ -33,13 +45,17 @@ export function Collapsible({ children, title }: PropsWithChildren & { title: st
 }
 
 const styles = StyleSheet.create({
+  container: {
+    marginBottom: 16,
+    padding: 12,
+  },
   heading: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 6,
+    gap: 12,
   },
   content: {
-    marginTop: 6,
-    marginLeft: 24,
+    marginTop: 12,
+    marginLeft: 30,
   },
 });

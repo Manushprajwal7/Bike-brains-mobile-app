@@ -21,7 +21,14 @@ export default function Chip({
         styles.chip,
         {
           backgroundColor: selected ? t.colors.primary : t.colors.card,
-          borderColor: selected ? t.colors.primary : t.colors.border,
+          borderColor: '#000000',
+          borderWidth: 2,
+          shadowColor: '#000000',
+          shadowOffset: { width: 3, height: 3 },
+          shadowOpacity: 0.8,
+          shadowRadius: 0,
+          elevation: 5,
+          transform: [{ rotate: `${(Math.random() * 1 - 0.5).toFixed(2)}deg` }],
         },
         style,
       ]}
@@ -31,9 +38,12 @@ export default function Chip({
     >
       <Text
         style={{
-          color: selected ? t.colors.primaryText : t.colors.text,
-          fontWeight: "600",
+          color: '#000000',
+          fontWeight: "800",
           fontSize: 14 * t.typography.scale,
+          textShadowColor: 'rgba(0, 0, 0, 0.1)',
+          textShadowOffset: { width: 1, height: 1 },
+          textShadowRadius: 0,
         }}
       >
         {label}

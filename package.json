@@ -23,11 +23,15 @@
     "convex": "1.26.1",
     "expo": "^53.0.22",
     "expo-av": "~15.1.7",
+    "expo-blur": "^14.1.5",
     "expo-camera": "~16.1.11",
+    "expo-haptics": "~14.1.4",
+    "expo-image": "~2.4.0",
     "expo-linear-gradient": "~14.1.5",
     "expo-router": "~5.1.5",
     "expo-splash-screen": "~0.30.10",
     "expo-status-bar": "~2.2.3",
+    "expo-web-browser": "~14.2.0",
     "immer": "9.0.21",
     "lucide-react-native": "0.541.0",
     "react": "19.0.0",
@@ -41,10 +45,7 @@
     "react-native-web": "^0.20.0",
     "sonner-native": "0.21.0",
     "use-sync-external-store": "1.5.0",
-    "zustand": "5.0.8",
-    "expo-image": "~2.4.0",
-    "expo-haptics": "~14.1.4",
-    "expo-web-browser": "~14.2.0"
+    "zustand": "5.0.8"
   },
   "devDependencies": {
     "@babel/core": "^7.20.0",

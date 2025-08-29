@@ -164,8 +164,27 @@ export default function MessagingScreen() {
       <View style={{ flexDirection: 'row', flex: 1 }}>
         {/* Enhanced Conversation list */}
         <View style={{ width: 250, borderRightWidth: 1, borderRightColor: t.colors.border }}>
-          <View style={{ padding: 12, borderBottomWidth: 1, borderBottomColor: t.colors.border }}>
-            <Text style={{ color: t.colors.text, fontSize: 18, fontWeight: '800' }}>Messages</Text>
+          <View style={{ 
+            padding: 12, 
+            borderBottomWidth: 3, 
+            borderBottomColor: '#000', 
+            backgroundColor: '#fff',
+            transform: [{ rotate: `${Math.random() * 0.5 - 0.25}deg` }],
+            shadowColor: '#000',
+            shadowOffset: { width: 4, height: 4 },
+            shadowOpacity: 1,
+            shadowRadius: 0,
+            elevation: 5,
+            marginBottom: 5
+          }}>
+            <Text style={{ 
+              color: '#000', 
+              fontSize: 22, 
+              fontWeight: '900',
+              textShadowColor: '#000',
+              textShadowOffset: { width: 1, height: 1 },
+              textShadowRadius: 0
+            }}>Messages</Text>
             <View style={{ flexDirection: 'row', marginTop: 8 }}>
               {(['Active', 'Completed', 'Services'] as const).map((f) => (
                 <Pressable 
@@ -175,13 +194,21 @@ export default function MessagingScreen() {
                     paddingVertical: 6, 
                     paddingHorizontal: 10, 
                     marginRight: 8, 
-                    borderRadius: 16, 
-                    backgroundColor: currentFilter === f ? t.colors.primary : t.colors.surface 
+                    borderRadius: 0, 
+                    backgroundColor: currentFilter === f ? t.colors.primary : '#fff',
+                    borderWidth: 3,
+                    borderColor: '#000',
+                    transform: [{ rotate: `${Math.random() * 1 - 0.5}deg` }],
+                    shadowColor: '#000',
+                    shadowOffset: { width: 3, height: 3 },
+                    shadowOpacity: 1,
+                    shadowRadius: 0,
+                    elevation: 5
                   }}
                 >
                   <Text style={{ 
-                    color: currentFilter === f ? t.colors.primaryText : t.colors.text,
-                    fontWeight: currentFilter === f ? "700" : "400"
+                    color: '#000',
+                    fontWeight: "800"
                   }}>
                     {f}
                   </Text>
@@ -196,13 +223,28 @@ export default function MessagingScreen() {
                 onPress={() => setActive(c.id)} 
                 style={{ 
                   padding: 12, 
-                  backgroundColor: active === c.id ? t.colors.surface : 'transparent', 
-                  borderBottomWidth: 1, 
-                  borderBottomColor: t.colors.border 
+                  backgroundColor: active === c.id ? '#FFE74C' : '#fff', 
+                  borderWidth: 3,
+                  borderColor: '#000',
+                  marginVertical: 5,
+                  marginHorizontal: 5,
+                  transform: [{ rotate: `${Math.random() * 1 - 0.5}deg` }],
+                  shadowColor: '#000',
+                  shadowOffset: { width: 3, height: 3 },
+                  shadowOpacity: 1,
+                  shadowRadius: 0,
+                  elevation: 5
                 }}
               >
                 <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-                  <Text style={{ color: t.colors.text, fontWeight: '700' }} numberOfLines={1}>
+                  <Text style={{ 
+                    color: '#000', 
+                    fontWeight: '900',
+                    fontSize: 16,
+                    textShadowColor: '#000',
+                    textShadowOffset: { width: 0.5, height: 0.5 },
+                    textShadowRadius: 0
+                  }} numberOfLines={1}>
                     {c.title}{c.expert ? ' ✅' : ''}
                   </Text>
                   <View style={{ flexDirection: 'row' }}>
@@ -226,19 +268,30 @@ export default function MessagingScreen() {
                     </Pressable>
                   </View>
                 </View>
-                <Text style={{ color: t.colors.muted }} numberOfLines={1}>
+                <Text style={{ 
+                  color: '#000', 
+                  fontWeight: '700',
+                  marginTop: 4
+                }} numberOfLines={1}>
                   {c.lastMessage || 'No messages yet'}
                 </Text>
                 {c.unread ? (
                   <View style={{
-                    backgroundColor: t.colors.primary,
-                    borderRadius: 10,
+                    backgroundColor: '#FF5964',
+                    borderRadius: 0,
                     paddingHorizontal: 6,
                     paddingVertical: 2,
                     alignSelf: 'flex-start',
                     marginTop: 4,
+                    borderWidth: 2,
+                    borderColor: '#000',
+                    transform: [{ rotate: `${Math.random() * 2 - 1}deg` }],
+                    shadowColor: '#000',
+                    shadowOffset: { width: 2, height: 2 },
+                    shadowOpacity: 1,
+                    shadowRadius: 0,
                   }}>
-                    <Text style={{ color: t.colors.primaryText, fontSize: 12, fontWeight: "700" }}>
+                    <Text style={{ color: '#000', fontSize: 12, fontWeight: "900" }}>
                       {c.unread} new
                     </Text>
                   </View>
@@ -250,8 +303,30 @@ export default function MessagingScreen() {
 
         {/* Enhanced Thread */}
         <View style={{ flex: 1, padding: 12 }}>
-          <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-            <Text style={{ color: t.colors.text, fontSize: 18, fontWeight: '800' }}>
+          <View style={{ 
+            flexDirection: 'row', 
+            alignItems: 'center', 
+            justifyContent: 'space-between',
+            backgroundColor: '#fff',
+            padding: 10,
+            borderWidth: 3,
+            borderColor: '#000',
+            transform: [{ rotate: `${Math.random() * 0.5 - 0.25}deg` }],
+            shadowColor: '#000',
+            shadowOffset: { width: 4, height: 4 },
+            shadowOpacity: 1,
+            shadowRadius: 0,
+            elevation: 5,
+            marginBottom: 10
+          }}>
+            <Text style={{ 
+              color: '#000', 
+              fontSize: 20, 
+              fontWeight: '900',
+              textShadowColor: '#000',
+              textShadowOffset: { width: 1, height: 1 },
+              textShadowRadius: 0
+            }}>
               {activeConvo?.title || 'Chat'}
             </Text>
             <View style={{ flexDirection: 'row' }}>
@@ -272,15 +347,29 @@ export default function MessagingScreen() {
 
           <ScrollView style={{ flex: 1, marginTop: 8 }} contentContainerStyle={{ paddingVertical: 8 }}>
             {convoMessages.map((m) => (
-              <View key={m.id} style={{ marginBottom: 10, alignItems: m.from === 'You' ? 'flex-end' : 'flex-start' }}>
+              <View key={m.id} style={{ marginBottom: 15, alignItems: m.from === 'You' ? 'flex-end' : 'flex-start' }}>
                 <View style={{ 
                   maxWidth: '80%', 
                   padding: 10, 
-                  borderRadius: 12, 
-                  backgroundColor: m.from === 'You' ? t.colors.primary : t.colors.surface 
+                  borderRadius: 0, 
+                  backgroundColor: m.from === 'You' ? '#6BF178' : '#FFE74C',
+                  borderWidth: 3,
+                  borderColor: '#000',
+                  transform: [{ rotate: `${Math.random() * 1 - 0.5}deg` }],
+                  shadowColor: '#000',
+                  shadowOffset: { width: 3, height: 3 },
+                  shadowOpacity: 1,
+                  shadowRadius: 0,
+                  elevation: 5
                 }}>
                   {!!m.text && (
-                    <Text style={{ color: m.from === 'You' ? '#fff' : t.colors.text }}>
+                    <Text style={{ 
+                      color: '#000', 
+                      fontWeight: '800',
+                      textShadowColor: '#000',
+                      textShadowOffset: { width: 0.5, height: 0.5 },
+                      textShadowRadius: 0
+                    }}>
                       {m.text}
                     </Text>
                   )}
@@ -376,8 +465,28 @@ export default function MessagingScreen() {
 
           {/* Enhanced Smart replies */}
           {suggestions.length ? (
-            <View style={{ marginBottom: 8 }}>
-              <Text style={{ color: t.colors.muted, fontSize: 12, marginBottom: 4 }}>
+            <View style={{ 
+              marginBottom: 12,
+              padding: 10,
+              borderWidth: 3,
+              borderColor: '#000',
+              backgroundColor: '#fff',
+              transform: [{ rotate: `${Math.random() * 0.5 - 0.25}deg` }],
+              shadowColor: '#000',
+              shadowOffset: { width: 3, height: 3 },
+              shadowOpacity: 1,
+              shadowRadius: 0,
+              elevation: 5
+            }}>
+              <Text style={{ 
+                color: '#000', 
+                fontSize: 14, 
+                fontWeight: '900',
+                marginBottom: 6,
+                textShadowColor: '#000',
+                textShadowOffset: { width: 0.5, height: 0.5 },
+                textShadowRadius: 0
+              }}>
                 Quick replies:
               </Text>
               <View style={{ flexDirection: 'row', flexWrap: 'wrap' }}>
@@ -391,14 +500,24 @@ export default function MessagingScreen() {
                         paddingHorizontal: 10, 
                         marginRight: 8, 
                         marginBottom: 8, 
-                        borderRadius: 16, 
-                        backgroundColor: pressed ? t.colors.primary : t.colors.surface,
-                        borderWidth: 1,
-                        borderColor: t.colors.border,
+                        borderRadius: 0, 
+                        backgroundColor: pressed ? '#6BF178' : '#FFE74C',
+                        borderWidth: 2,
+                        borderColor: '#000',
+                        transform: [{ rotate: `${Math.random() * 1 - 0.5}deg` }],
+                        shadowColor: '#000',
+                        shadowOffset: { width: 2, height: 2 },
+                        shadowOpacity: 1,
+                        shadowRadius: 0,
+                        elevation: 3
                       }
                     ]}
                   >
-                    <Text style={{ color: t.colors.text, fontSize: 14 }}>{s}</Text>
+                    <Text style={{ 
+                      color: '#000', 
+                      fontSize: 14,
+                      fontWeight: '800'
+                    }}>{s}</Text>
                   </Pressable>
                 ))}
               </View>
@@ -406,41 +525,76 @@ export default function MessagingScreen() {
           ) : null}
 
           {/* Enhanced Composer */}
-          <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+          <View style={{ 
+            flexDirection: 'row', 
+            alignItems: 'center',
+            padding: 10,
+            borderWidth: 3,
+            borderColor: '#000',
+            backgroundColor: '#fff',
+            transform: [{ rotate: `${Math.random() * 0.3 - 0.15}deg` }],
+            shadowColor: '#000',
+            shadowOffset: { width: 3, height: 3 },
+            shadowOpacity: 1,
+            shadowRadius: 0,
+            elevation: 5,
+            marginTop: 5
+          }}>
             <Pressable onPress={handleAttachMedia} style={{ marginRight: 8 }}>
               <View style={{
-                width: 32,
-                height: 32,
-                borderRadius: 16,
-                backgroundColor: t.colors.surface,
+                width: 36,
+                height: 36,
+                borderRadius: 0,
+                backgroundColor: '#FFE74C',
                 justifyContent: 'center',
                 alignItems: 'center',
+                borderWidth: 2,
+                borderColor: '#000',
+                transform: [{ rotate: `${Math.random() * 2 - 1}deg` }],
+                shadowColor: '#000',
+                shadowOffset: { width: 2, height: 2 },
+                shadowOpacity: 1,
+                shadowRadius: 0,
               }}>
-                <Text>➕</Text>
+                <Text style={{ fontWeight: '900' }}>➕</Text>
               </View>
             </Pressable>
             <Pressable onPress={handleVoiceNote} style={{ marginRight: 8 }}>
               <View style={{
-                width: 32,
-                height: 32,
-                borderRadius: 16,
-                backgroundColor: t.colors.surface,
+                width: 36,
+                height: 36,
+                borderRadius: 0,
+                backgroundColor: '#FF5964',
                 justifyContent: 'center',
                 alignItems: 'center',
+                borderWidth: 2,
+                borderColor: '#000',
+                transform: [{ rotate: `${Math.random() * 2 - 1}deg` }],
+                shadowColor: '#000',
+                shadowOffset: { width: 2, height: 2 },
+                shadowOpacity: 1,
+                shadowRadius: 0,
               }}>
-                <Text>🎙️</Text>
+                <Text style={{ fontWeight: '900' }}>🎙️</Text>
               </View>
             </Pressable>
             <Pressable onPress={handleScheduleMessage} style={{ marginRight: 8 }}>
               <View style={{
-                width: 32,
-                height: 32,
-                borderRadius: 16,
-                backgroundColor: t.colors.surface,
+                width: 36,
+                height: 36,
+                borderRadius: 0,
+                backgroundColor: '#6BF178',
                 justifyContent: 'center',
                 alignItems: 'center',
+                borderWidth: 2,
+                borderColor: '#000',
+                transform: [{ rotate: `${Math.random() * 2 - 1}deg` }],
+                shadowColor: '#000',
+                shadowOffset: { width: 2, height: 2 },
+                shadowOpacity: 1,
+                shadowRadius: 0,
               }}>
-                <Text>⏰</Text>
+                <Text style={{ fontWeight: '900' }}>⏰</Text>
               </View>
             </Pressable>
             <View style={{ flex: 1, marginRight: 8 }}>

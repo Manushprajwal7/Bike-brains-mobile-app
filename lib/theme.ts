@@ -65,23 +65,24 @@ export type Theme = {
   };
 };
 
+// Neo-Brutalism base styles with harsh shadows and slightly asymmetrical elements
 const base = {
   spacing: { xs: 4, sm: 8, md: 12, lg: 16, xl: 24 },
-  radius: { sm: 6, md: 10, lg: 14, xl: 20, pill: 999 },
+  radius: { sm: 2, md: 4, lg: 6, xl: 8, pill: 999 }, // Reduced radius for more brutalist look
   shadow: {
     sm: {
       shadowColor: "#000",
-      shadowOffset: { width: 0, height: 1 },
-      shadowOpacity: 0.08,
-      shadowRadius: 2,
-      elevation: 1,
+      shadowOffset: { width: 4, height: 4 }, // Harsh, offset shadow
+      shadowOpacity: 0.5,
+      shadowRadius: 0, // Sharp shadow with no blur
+      elevation: 6,
     },
     md: {
       shadowColor: "#000",
-      shadowOffset: { width: 0, height: 4 },
-      shadowOpacity: 0.12,
-      shadowRadius: 10,
-      elevation: 3,
+      shadowOffset: { width: 8, height: 8 }, // Even harsher shadow for emphasis
+      shadowOpacity: 0.7,
+      shadowRadius: 0, // Sharp shadow with no blur
+      elevation: 10,
     },
   },
 };
@@ -109,45 +110,47 @@ const darkBase = {
   },
 };
 
+// Neo-Brutalism light theme with bold colors and high contrast
 const light: Theme = {
   ...lightBase,
   colors: {
-    background: "#0A0D16", // app background behind safe areas
-    card: "#FFFFFF",
-    surface: "#F3F6FB",
-    primary: "#1E40AF",
-    primaryText: "#FFFFFF",
-    secondary: "#F97316",
-    text: "#0F172A",
-    muted: "#64748B",
-    border: "#E5E7EB",
-    success: "#10B981",
-    warning: "#F59E0B",
-    danger: "#EF4444",
-    tabBar: "#FFFFFF",
-    tabIcon: "#94A3B8",
-    tabIconActive: "#1E40AF",
+    background: "#FFFFFF", // Clean white background
+    card: "#FFDE59", // Bold yellow
+    surface: "#F4F4F4", // Slightly off-white for surfaces
+    primary: "#FF5252", // Bold red
+    primaryText: "#000000", // Black text on primary for high contrast
+    secondary: "#4DCCBD", // Teal accent
+    text: "#000000", // Pure black text for high contrast
+    muted: "#555555", // Dark gray for muted text
+    border: "#000000", // Black borders
+    success: "#00C851", // Bright green
+    warning: "#FFD100", // Bright yellow
+    danger: "#FF3131", // Bright red
+    tabBar: "#FFFFFF", // White tab bar
+    tabIcon: "#000000", // Black icons
+    tabIconActive: "#FF5252", // Active icons match primary
   },
 };
 
+// Neo-Brutalism dark theme with bold colors and high contrast
 const dark: Theme = {
   ...darkBase,
   colors: {
-    background: "#0A0D16",
-    card: "#131A2B",
-    surface: "#0F172A",
-    primary: "#60A5FA", // brighter in dark
-    primaryText: "#0A0D16",
-    secondary: "#FB923C",
-    text: "#E5E7EB",
-    muted: "#94A3B8",
-    border: "#1F2937",
-    success: "#22C55E",
-    warning: "#F59E0B",
-    danger: "#F87171",
-    tabBar: "#0B1221",
-    tabIcon: "#6B7280",
-    tabIconActive: "#60A5FA",
+    background: "#121212", // Near black background
+    card: "#2D2D2D", // Dark gray cards
+    surface: "#1E1E1E", // Slightly lighter surface
+    primary: "#FF5252", // Same bold red as light theme
+    primaryText: "#FFFFFF", // White text on primary
+    secondary: "#4DCCBD", // Same teal accent
+    text: "#FFFFFF", // Pure white text for high contrast
+    muted: "#BBBBBB", // Light gray for muted text
+    border: "#FFFFFF", // White borders
+    success: "#00C851", // Same bright green
+    warning: "#FFD100", // Same bright yellow
+    danger: "#FF3131", // Same bright red
+    tabBar: "#000000", // Black tab bar
+    tabIcon: "#FFFFFF", // White icons
+    tabIconActive: "#FF5252", // Active icons match primary
   },
 };
 

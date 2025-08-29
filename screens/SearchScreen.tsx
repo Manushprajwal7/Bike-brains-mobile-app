@@ -189,7 +189,15 @@ export default function SearchScreen() {
           }}
         >
           <Text
-            style={{ color: t.colors.text, fontSize: 22, fontWeight: "800" }}
+            style={{ 
+              color: '#000000', 
+              fontSize: 24, 
+              fontWeight: "900",
+              textShadowColor: 'rgba(0, 0, 0, 0.2)',
+              textShadowOffset: { width: 1, height: 1 },
+              textShadowRadius: 0,
+              transform: [{ rotate: '-1deg' }],
+            }}
           >
             Search
           </Text>
@@ -253,9 +261,17 @@ export default function SearchScreen() {
           <View
             style={{
               backgroundColor: t.colors.card,
-              borderRadius: 12,
-              padding: 8,
-              marginTop: 8,
+              borderRadius: 4,
+              padding: 12,
+              marginTop: 12,
+              borderWidth: 2,
+              borderColor: '#000000',
+              shadowColor: '#000000',
+              shadowOffset: { width: 3, height: 3 },
+              shadowOpacity: 0.8,
+              shadowRadius: 0,
+              elevation: 5,
+              transform: [{ rotate: `${(Math.random() * 0.8 - 0.4).toFixed(2)}deg` }],
             }}
           >
             {suggestions.map((s) => (
@@ -265,14 +281,21 @@ export default function SearchScreen() {
                 style={({ pressed }) => [
                   { 
                     paddingVertical: 8, 
-                    paddingHorizontal: 4,
-                    borderRadius: 6,
+                    paddingHorizontal: 8,
+                    borderRadius: 4,
+                    marginVertical: 4,
                     opacity: pressed ? 0.6 : 1,
                     backgroundColor: pressed ? t.colors.surface : "transparent",
+                    borderWidth: pressed ? 2 : 0,
+                    borderColor: '#000000',
                   },
                 ]}
               >
-                <Text style={{ color: t.colors.text }}>{s}</Text>
+                <Text style={{ 
+                  color: '#000000', 
+                  fontWeight: '700',
+                  fontSize: 14,
+                }}>{s}</Text>
               </Pressable>
             ))}
           </View>
@@ -281,34 +304,58 @@ export default function SearchScreen() {
         {/* Search Results */}
         {showResults && searchResults.length > 0 && (
           <View style={{ marginTop: 16 }}>
-            <Text style={styles.section}>Search Results ({searchResults.length})</Text>
+            <Text style={[styles.section, {
+              color: '#000000',
+              fontSize: 16,
+              fontWeight: '900',
+              textShadowColor: 'rgba(0, 0, 0, 0.2)',
+              textShadowOffset: { width: 1, height: 1 },
+              textShadowRadius: 0,
+            }]}>Search Results ({searchResults.length})</Text>
             {searchResults.map((result, index) => (
               <Pressable
                 key={index}
                 onPress={() => Alert.alert("Open Result", `Opening: ${result.title}`)}
                 style={{
                   backgroundColor: t.colors.card,
-                  borderRadius: 12,
+                  borderRadius: 4,
                   padding: 12,
-                  marginTop: 8,
+                  marginTop: 12,
                   flexDirection: "row",
                   justifyContent: "space-between",
                   alignItems: "center",
+                  borderWidth: 2,
+                  borderColor: '#000000',
+                  shadowColor: '#000000',
+                  shadowOffset: { width: 4, height: 4 },
+                  shadowOpacity: 0.8,
+                  shadowRadius: 0,
+                  elevation: 6,
+                  transform: [{ rotate: `${(Math.random() * 1 - 0.5).toFixed(2)}deg` }],
                 }}
               >
                 <View style={{ flex: 1 }}>
-                  <Text style={{ color: t.colors.text, fontWeight: "700" }}>
+                  <Text style={{ color: '#000000', fontWeight: "800" }}>
                     {result.title}
                   </Text>
-                  <Text style={{ color: t.colors.muted }}>
+                  <Text style={{ color: '#000000', fontWeight: "600" }}>
                     {result.type} by {result.author}
                   </Text>
                 </View>
-                <View style={{ alignItems: "center" }}>
+                <View style={{ 
+                  alignItems: "center",
+                  backgroundColor: result.solved ? t.colors.success : t.colors.warning,
+                  paddingHorizontal: 8,
+                  paddingVertical: 4,
+                  borderRadius: 4,
+                  borderWidth: 2,
+                  borderColor: '#000000',
+                  transform: [{ rotate: `${(Math.random() * 1 - 0.5).toFixed(2)}deg` }],
+                }}>
                   <Text style={{ 
-                    color: result.solved ? t.colors.success : t.colors.warning,
+                    color: '#000000',
                     fontSize: 12,
-                    fontWeight: "600"
+                    fontWeight: "900"
                   }}>
                     {result.solved ? "✓ SOLVED" : "OPEN"}
                   </Text>

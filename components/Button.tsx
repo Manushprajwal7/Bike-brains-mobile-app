@@ -8,7 +8,9 @@ import {
   Text,
   View,
   ViewStyle,
+  Platform,
 } from "react-native";
+import * as Haptics from "expo-haptics";
 import { useTheme } from "../lib/theme";
 
 export type ButtonProps = {
@@ -40,46 +42,72 @@ export default function Button({
   const textColor = variant === "ghost" ? t.colors.text : t.colors.primaryText;
   const scale = useRef(new Animated.Value(1)).current;
 
-  const pressIn = () =>
+  const pressIn = () => {
+    if (Platform.OS !== 'web') {
+      Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+    }
     Animated.spring(scale, {
-      toValue: 0.98,
+      toValue: 0.95,
       useNativeDriver: true,
-      speed: 40,
+      speed: 50,
       bounciness: 0,
     }).start();
-  const pressOut = () =>
+  };
+  
+  const pressOut = () => {
     Animated.spring(scale, {
       toValue: 1,
       useNativeDriver: true,
       speed: 40,
-      bounciness: 6,
+      bounciness: 8,
     }).start();
+  };
+
+  const handlePress = (event: GestureResponderEvent) => {
+    if (Platform.OS !== 'web') {
+      Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+    }
+    if (onPress) {
+      onPress(event);
+    }
+  };
 
   return (
-    <Pressable
-      onPress={onPress}
-      disabled={disabled || loading}
-      onPressIn={pressIn}
-      onPressOut={pressOut}
-      accessibilityRole="button"
-      accessibilityLabel={accessibilityLabel || title}
-      style={({ pressed }) => [
-        styles.button,
-        {
-          backgroundColor: baseColor,
-          borderRadius: t.radius.md,
-          paddingVertical: t.spacing.md,
-          paddingHorizontal: t.spacing.lg,
-          transform: [{ scale: pressed ? 0.98 : 1 }],
-        },
-        variant === "ghost" && {
-          borderWidth: 1,
-          borderColor: t.colors.border,
-        },
-        (disabled || loading) && { opacity: 0.6 },
-        style,
-      ]}
-    >
+    <Animated.View style={{ transform: [{ scale }] }}>
+      <Pressable
+        onPress={handlePress}
+        disabled={disabled || loading}
+        onPressIn={pressIn}
+        onPressOut={pressOut}
+        accessibilityRole="button"
+        accessibilityLabel={accessibilityLabel || title}
+        style={({ pressed }) => [
+          styles.button,
+          {
+            backgroundColor: baseColor,
+            borderRadius: t.radius.md,
+            paddingVertical: t.spacing.md,
+            paddingHorizontal: t.spacing.lg,
+            // Neo-Brutalism styling
+            borderWidth: 2,
+            borderColor: "#000000",
+            shadowColor: "#000000",
+            shadowOffset: { width: 4, height: 4 },
+            shadowOpacity: 0.8,
+            shadowRadius: 0,
+            elevation: 8,
+            // Slight rotation for asymmetry
+            transform: [{ rotate: pressed ? '0deg' : '-1deg' }],
+          },
+          variant === "ghost" && {
+            borderWidth: 2,
+            borderColor: t.colors.border,
+            backgroundColor: "transparent",
+          },
+          (disabled || loading) && { opacity: 0.6 },
+          style,
+        ]}
+      >
       {loading ? (
         <ActivityIndicator color={textColor} />
       ) : (
@@ -93,6 +121,7 @@ export default function Button({
         </Text>
       )}
     </Pressable>
+    </Animated.View>
   );
 }
 
@@ -100,8 +129,11 @@ const styles = StyleSheet.create({
   button: {
     alignItems: "center",
     justifyContent: "center",
+    marginVertical: 8, // Add margin to account for shadow
   },
   title: {
-    fontWeight: "600",
+    fontWeight: "800", // Bolder text for Neo-Brutalism
+    textTransform: "uppercase", // Uppercase for more impact
+    letterSpacing: 1, // Slightly spaced letters
   },
 });

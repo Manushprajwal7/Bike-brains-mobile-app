@@ -120,16 +120,17 @@ function applyFilter(
   let out = list;
   if (filter.urgency !== "all")
     out = out.filter((p) => p.urgency === filter.urgency);
-  
+
   // Filter by search query if provided
   if (filter.searchQuery) {
     const query = filter.searchQuery.toLowerCase();
-    out = out.filter((p) => 
-      p.title.toLowerCase().includes(query) || 
-      p.body.toLowerCase().includes(query)
+    out = out.filter(
+      (p) =>
+        p.title.toLowerCase().includes(query) ||
+        p.body.toLowerCase().includes(query)
     );
   }
-  
+
   return out;
 }
 
@@ -159,18 +160,18 @@ function makePosts(seed: number): PostCardProps[] {
             },
           ]
         : i % 3 === 1
-        ? [
-            {
-              type: "image",
-              url: "https://api.a0.dev/assets/image?text=Exhaust%20install&aspect=16:9",
-            },
-          ]
-        : [
-            {
-              type: "video",
-              url: "https://d23dyxeqlo5psv.cloudfront.net/big_buck_bunny.mp4",
-            },
-          ],
+          ? [
+              {
+                type: "image",
+                url: "https://api.a0.dev/assets/image?text=Exhaust%20install&aspect=16:9",
+              },
+            ]
+          : [
+              {
+                type: "video",
+                url: "https://d23dyxeqlo5psv.cloudfront.net/big_buck_bunny.mp4",
+              },
+            ],
     stats: { likes: 12 + i, comments: 3 + i, solved: i % 4 === 0 },
     kind: (["question", "showcase", "review", "tutorial", "trade"] as const)[
       i % 5
@@ -227,8 +228,11 @@ export default function HomeScreen() {
       "Current Weather 🌦️",
       `Temperature: ${WEATHER_DATA.temp}\nCondition: ${WEATHER_DATA.condition}\nWind: ${WEATHER_DATA.windSpeed}\nVisibility: ${WEATHER_DATA.visibility}\nRiding Conditions: ${WEATHER_DATA.rideability}`,
       [
-        { text: "View 7-Day Forecast", onPress: () => nav.navigate("Search", { query: "weather forecast" }) },
-        { text: "OK" }
+        {
+          text: "View 7-Day Forecast",
+          onPress: () => nav.navigate("Search", { query: "weather forecast" }),
+        },
+        { text: "OK" },
       ]
     );
   };
@@ -238,8 +242,11 @@ export default function HomeScreen() {
       "Traffic Update 🚧",
       `Current Status: ${TRAFFIC_DATA.status}\nAverage Speed: ${TRAFFIC_DATA.avgSpeed}\nIncidents: ${TRAFFIC_DATA.incidents}\nBest Route: ${TRAFFIC_DATA.bestRoute}`,
       [
-        { text: "View Route Map", onPress: () => nav.navigate("Search", { query: "traffic routes" }) },
-        { text: "OK" }
+        {
+          text: "View Route Map",
+          onPress: () => nav.navigate("Search", { query: "traffic routes" }),
+        },
+        { text: "OK" },
       ]
     );
   };
@@ -278,185 +285,251 @@ export default function HomeScreen() {
   const keyExtractor = useCallback((item: PostCardProps) => item.id, []);
 
   const ListHeader = useMemo(
-    () => () =>
-      (
+    () => () => (
+      <View style={{ paddingHorizontal: 16, paddingTop: 12, paddingBottom: 8 }}>
         <View
-          style={{ paddingHorizontal: 16, paddingTop: 12, paddingBottom: 8 }}
+          style={{
+            flexDirection: "row",
+            alignItems: "center",
+            justifyContent: "space-between",
+          }}
         >
+          <Text
+            style={{
+              color: t.colors.text,
+              fontSize: 24 * t.typography.scale,
+              fontWeight: "900",
+            }}
+          >
+            Bike Brains
+          </Text>
+          <View style={{ flexDirection: "row", alignItems: "center" }}>
+            {refreshing ? (
+              <Animated.Text
+                style={{
+                  marginRight: 8,
+                  transform: [{ rotate }],
+                  fontSize: 18,
+                }}
+              >
+                🔧
+              </Animated.Text>
+            ) : null}
+            {["local", "global"].map((s) => (
+              <Pressable
+                key={s}
+                onPress={() => {
+                  setScope(s as any);
+                  // Add subtle animation feedback
+                  Animated.sequence([
+                    Animated.timing(new Animated.Value(1), {
+                      toValue: 0.95,
+                      duration: 100,
+                      useNativeDriver: true,
+                    }),
+                    Animated.timing(new Animated.Value(0.95), {
+                      toValue: 1,
+                      duration: 100,
+                      useNativeDriver: true,
+                    }),
+                  ]).start();
+                }}
+                style={{ marginLeft: 8 }}
+                accessibilityRole="button"
+                accessibilityLabel={`Switch to ${s} feed`}
+              >
+                <Text
+                  style={{
+                    color: scope === s ? t.colors.primary : t.colors.muted,
+                    fontWeight: scope === s ? "800" : "600",
+                  }}
+                >
+                  {s}
+                </Text>
+              </Pressable>
+            ))}
+          </View>
+        </View>
+        <Text style={{ color: t.colors.muted }}>
+          Personalized for your rides
+        </Text>
+
+        {/* Search Filter Indicator */}
+        {searchQuery ? (
           <View
             style={{
               flexDirection: "row",
               alignItems: "center",
-              justifyContent: "space-between",
+              marginTop: 8,
+              padding: 8,
+              backgroundColor: t.colors.surface,
+              borderRadius: 8,
             }}
           >
-            <Text
-              style={{
-                color: t.colors.text,
-                fontSize: 24 * t.typography.scale,
-                fontWeight: "900",
-              }}
-            >
-              Bike Brains
+            <Text style={{ color: t.colors.text, flex: 1 }}>
+              Filtering: "{searchQuery}"
             </Text>
-            <View style={{ flexDirection: "row", alignItems: "center" }}>
-              {refreshing ? (
-                <Animated.Text
-                  style={{
-                    marginRight: 8,
-                    transform: [{ rotate }],
-                    fontSize: 18,
-                  }}
-                >
-                  🔧
-                </Animated.Text>
-              ) : null}
-              {["local", "global"].map((s) => (
-                <Pressable
-                  key={s}
-                  onPress={() => {
-                    setScope(s as any);
-                    // Add subtle animation feedback
-                    Animated.sequence([
-                      Animated.timing(new Animated.Value(1), { toValue: 0.95, duration: 100, useNativeDriver: true }),
-                      Animated.timing(new Animated.Value(0.95), { toValue: 1, duration: 100, useNativeDriver: true }),
-                    ]).start();
-                  }}
-                  style={{ marginLeft: 8 }}
-                  accessibilityRole="button"
-                  accessibilityLabel={`Switch to ${s} feed`}
-                >
-                  <Text
-                    style={{
-                      color: scope === s ? t.colors.primary : t.colors.muted,
-                      fontWeight: scope === s ? "800" : "600",
-                    }}
-                  >
-                    {s}
-                  </Text>
-                </Pressable>
-              ))}
-            </View>
-          </View>
-          <Text style={{ color: t.colors.muted }}>
-            Personalized for your rides
-          </Text>
-
-          {/* Search Filter Indicator */}
-          {searchQuery ? (
-            <View style={{ flexDirection: "row", alignItems: "center", marginTop: 8, padding: 8, backgroundColor: t.colors.surface, borderRadius: 8 }}>
-              <Text style={{ color: t.colors.text, flex: 1 }}>
-                Filtering: "{searchQuery}"
+            <Pressable onPress={clearSearch}>
+              <Text style={{ color: t.colors.primary, fontWeight: "700" }}>
+                Clear
               </Text>
-              <Pressable onPress={clearSearch}>
-                <Text style={{ color: t.colors.primary, fontWeight: "700" }}>Clear</Text>
-              </Pressable>
-            </View>
-          ) : null}
+            </Pressable>
+          </View>
+        ) : null}
 
-          {/* AI picks - now interactive */}
-          {aiPicks.length ? (
-            <Animated.ScrollView
-              horizontal
-              showsHorizontalScrollIndicator={false}
-              style={{ marginTop: 8 }}
-            >
-              {aiPicks.map((tag) => (
-                <View key={tag} style={{ marginRight: 8 }}>
-                  <Button
-                    title={`🤖 ${tag}`}
-                    variant="secondary"
-                    onPress={() => handleAIPickPress(tag)}
-                  />
-                </View>
-              ))}
-            </Animated.ScrollView>
-          ) : null}
-
-          {/* Trending topics slider - now interactive */}
+        {/* AI picks - now interactive */}
+        {aiPicks.length ? (
           <Animated.ScrollView
             horizontal
             showsHorizontalScrollIndicator={false}
             style={{ marginTop: 8 }}
           >
-            {TRENDING.map((tag) => (
+            {aiPicks.map((tag) => (
               <View key={tag} style={{ marginRight: 8 }}>
-                <Button 
-                  title={tag} 
-                  variant="ghost" 
-                  onPress={() => handleTrendingTopicPress(tag)}
+                <Button
+                  title={`🤖 ${tag}`}
+                  variant="secondary"
+                  onPress={() => handleAIPickPress(tag)}
                 />
               </View>
             ))}
           </Animated.ScrollView>
+        ) : null}
 
-          {/* Urgency filters */}
-          <View
-            style={{ flexDirection: "row", flexWrap: "wrap", marginTop: 12 }}
-          >
-            {URGENCY.map((u) => (
-              <View key={u} style={{ marginRight: 8, marginBottom: 8 }}>
-                <Button
-                  title={
-                    u === "all" ? "All" : u.charAt(0).toUpperCase() + u.slice(1)
-                  }
-                  variant={urgency === u ? "primary" : "ghost"}
-                  onPress={() => setUrgency(u)}
-                />
-              </View>
-            ))}
+        {/* Trending topics slider - now interactive */}
+        <Animated.ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          style={{ marginTop: 8 }}
+        >
+          {TRENDING.map((tag) => (
+            <View key={tag} style={{ marginRight: 8 }}>
+              <Button
+                title={tag}
+                variant="ghost"
+                onPress={() => handleTrendingTopicPress(tag)}
+              />
+            </View>
+          ))}
+        </Animated.ScrollView>
+
+        {/* Urgency filters */}
+        <View style={{ flexDirection: "row", flexWrap: "wrap", marginTop: 12 }}>
+          {URGENCY.map((u) => (
+            <View key={u} style={{ marginRight: 8, marginBottom: 8 }}>
+              <Button
+                title={
+                  u === "all" ? "All" : u.charAt(0).toUpperCase() + u.slice(1)
+                }
+                variant={urgency === u ? "primary" : "ghost"}
+                onPress={() => setUrgency(u)}
+              />
+            </View>
+          ))}
+        </View>
+
+        {/* Enhanced quick actions with better functionality */}
+        <View style={{ flexDirection: "row", flexWrap: "wrap", marginTop: 8 }}>
+          <View style={{ marginRight: 8, marginBottom: 8 }}>
+            <Button
+              title="🚨 SOS"
+              variant="secondary"
+              onPress={() => nav.navigate("LiveHelp")}
+            />
           </View>
-
-          {/* Enhanced quick actions with better functionality */}
-          <View
-            style={{ flexDirection: "row", flexWrap: "wrap", marginTop: 8 }}
-          >
-            <View style={{ marginRight: 8, marginBottom: 8 }}>
-              <Button
-                title="🚨 SOS"
-                variant="secondary"
-                onPress={() => nav.navigate("LiveHelp")}
-              />
-            </View>
-            <View style={{ marginRight: 8, marginBottom: 8 }}>
-              <Button 
-                title="🌦️ Weather" 
-                variant="ghost" 
-                onPress={handleWeatherPress}
-              />
-            </View>
-            <View style={{ marginRight: 8, marginBottom: 8 }}>
-              <Button 
-                title="🚧 Traffic" 
-                variant="ghost" 
-                onPress={handleTrafficPress}
-              />
-            </View>
-            <View style={{ marginRight: 8, marginBottom: 8 }}>
-              <Button
-                title="🎪 Events"
-                variant="secondary"
-                onPress={() => nav.navigate("Events")}
-              />
-            </View>
-            <View style={{ marginRight: 8, marginBottom: 8 }}>
-              <Button
-                title="🔩 Parts"
-                variant="ghost"
-                onPress={() => nav.navigate("Marketplace")}
-              />
-            </View>
-            <View style={{ marginRight: 8, marginBottom: 8 }}>
-              <Button
-                title="Mechanics Nearby"
-                variant="ghost"
-                onPress={() => nav.navigate("LiveHelp")}
-              />
-            </View>
+          <View style={{ marginRight: 8, marginBottom: 8 }}>
+            <Button
+              title="🌦️ Weather"
+              variant="ghost"
+              onPress={handleWeatherPress}
+            />
+          </View>
+          <View style={{ marginRight: 8, marginBottom: 8 }}>
+            <Button
+              title="🚧 Traffic"
+              variant="ghost"
+              onPress={handleTrafficPress}
+            />
+          </View>
+          <View style={{ marginRight: 8, marginBottom: 8 }}>
+            <Button
+              title="🎪 Events"
+              variant="secondary"
+              onPress={() => nav.navigate("Events")}
+            />
+          </View>
+          <View style={{ marginRight: 8, marginBottom: 8 }}>
+            <Button
+              title="🔩 Parts"
+              variant="ghost"
+              onPress={() => nav.navigate("Marketplace")}
+            />
+          </View>
+          <View style={{ marginRight: 8, marginBottom: 8 }}>
+            <Button
+              title="Mechanics Nearby"
+              variant="ghost"
+              onPress={() => nav.navigate("LiveHelp")}
+            />
           </View>
         </View>
-      ),
-    [t, nav, scope, urgency, refreshing, rotate, aiPicks, searchQuery, handleAIPickPress, handleTrendingTopicPress, handleWeatherPress, handleTrafficPress, clearSearch]
+
+        {/* New quick action buttons */}
+        <View style={{ flexDirection: "row", flexWrap: "wrap", marginTop: 8 }}>
+          <Button
+            icon="weather-sunny"
+            label="Weather"
+            onPress={handleWeatherPress}
+            style={{ margin: 4 }}
+          />
+          <Button
+            icon="traffic-light"
+            label="Traffic"
+            onPress={handleTrafficPress}
+            style={{ margin: 4 }}
+          />
+          <Button
+            icon="garage"
+            label="My Garage"
+            onPress={() => nav.navigate("VehicleRegistrationScreen")}
+            style={{ margin: 4 }}
+          />
+          <Button
+            icon="bell"
+            label="Reminders"
+            onPress={() => nav.navigate("RemindersScreen")}
+            style={{ margin: 4 }}
+          />
+          <Button
+            icon="help-circle"
+            label="Help"
+            onPress={() => nav.navigate("HelpSupportScreen")}
+            style={{ margin: 4 }}
+          />
+          <Button
+            icon="store"
+            label="Shop"
+            onPress={() => nav.navigate("MarketplaceScreen")}
+            style={{ margin: 4 }}
+          />
+        </View>
+      </View>
+    ),
+    [
+      t,
+      nav,
+      scope,
+      urgency,
+      refreshing,
+      rotate,
+      aiPicks,
+      searchQuery,
+      handleAIPickPress,
+      handleTrendingTopicPress,
+      handleWeatherPress,
+      handleTrafficPress,
+      clearSearch,
+    ]
   );
 
   // Floating Action Button with enhanced entrance animation
@@ -471,16 +544,15 @@ export default function HomeScreen() {
   }, [fabY]);
 
   const ListFooter = useMemo(
-    () => () =>
-      (
-        <View style={{ padding: 16, alignItems: "center" }}>
-          {loading ? (
-            <Text style={{ color: t.colors.muted }}>Loading more…</Text>
-          ) : (
-            <Text style={{ color: t.colors.muted }}>You\'re all caught up</Text>
-          )}
-        </View>
-      ),
+    () => () => (
+      <View style={{ padding: 16, alignItems: "center" }}>
+        {loading ? (
+          <Text style={{ color: t.colors.muted }}>Loading more…</Text>
+        ) : (
+          <Text style={{ color: t.colors.muted }}>You\'re all caught up</Text>
+        )}
+      </View>
+    ),
     [loading, t]
   );
 

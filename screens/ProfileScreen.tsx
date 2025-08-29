@@ -89,30 +89,62 @@ export default function ProfileScreen() {
     <SafeAreaView style={{ flex: 1, backgroundColor: t.colors.background }}>
       <ScrollView contentContainerStyle={{ padding: 16 }}>
         {/* Header: avatar + name + badges + verification */}
-        <View style={{ flexDirection: "row", alignItems: "center" }}>
+        <View style={{ 
+          flexDirection: "row", 
+          alignItems: "center",
+          backgroundColor: '#fff',
+          padding: 15,
+          borderWidth: 3,
+          borderColor: '#000',
+          transform: [{ rotate: `${Math.random() * 0.5 - 0.25}deg` }],
+          shadowColor: '#000',
+          shadowOffset: { width: 4, height: 4 },
+          shadowOpacity: 1,
+          shadowRadius: 0,
+          elevation: 5,
+          marginBottom: 15
+        }}>
           <Pressable
             onPress={() => Alert.alert("Profile Photo", "Change profile photo?")}
             style={{
-              width: 64,
-              height: 64,
-              borderRadius: 32,
-              backgroundColor: t.colors.surface,
+              width: 70,
+              height: 70,
+              borderRadius: 0,
+              backgroundColor: '#FFE74C',
               marginRight: 12,
               justifyContent: "center",
               alignItems: "center",
+              borderWidth: 3,
+              borderColor: '#000',
+              transform: [{ rotate: `${Math.random() * 2 - 1}deg` }],
+              shadowColor: '#000',
+              shadowOffset: { width: 3, height: 3 },
+              shadowOpacity: 1,
+              shadowRadius: 0,
             }}
           >
-            <Text style={{ fontSize: 24 }}>📷</Text>
+            <Text style={{ fontSize: 28, fontWeight: '900' }}>📷</Text>
           </Pressable>
           <View style={{ flex: 1 }}>
             <Pressable onPress={() => Alert.alert("Edit Name", "Edit your display name")}>
               <Text
-                style={{ color: t.colors.text, fontSize: 22, fontWeight: "800" }}
+                style={{ 
+                  color: '#000', 
+                  fontSize: 24, 
+                  fontWeight: "900",
+                  textShadowColor: '#000',
+                  textShadowOffset: { width: 1, height: 1 },
+                  textShadowRadius: 0
+                }}
               >
                 {user.name} ✏️
               </Text>
             </Pressable>
-            <Text style={{ color: t.colors.muted }}>
+            <Text style={{ 
+              color: '#000',
+              fontWeight: '700',
+              marginTop: 4
+            }}>
               Reputation {user.reputation} • {user.badges.length} badges •{" "}
               {user.followers} followers
             </Text>
@@ -136,15 +168,38 @@ export default function ProfileScreen() {
           />
         </View>
 
-        {/* Profile Video Intro placeholder - Enhanced */}
+        {/* Profile Video Intro placeholder - Enhanced with Neo-Brutalism styling */}
         <Text style={sectionTitle(t)}>Intro Video</Text>
-        <View style={card(t)}>
+        <View style={{ 
+          backgroundColor: '#4ECDC4',
+          padding: 15,
+          borderWidth: 3,
+          borderColor: '#000',
+          transform: [{ rotate: `${Math.random() * 0.5 - 0.25}deg` }],
+          shadowColor: '#000',
+          shadowOffset: { width: 4, height: 4 },
+          shadowOpacity: 1,
+          shadowRadius: 0,
+          elevation: 5,
+          marginBottom: 15,
+          marginTop: 8
+        }}>
           <Pressable onPress={() => Alert.alert("Preview Video", "Playing intro video...")}>
             <Image
               source={{
                 uri: "https://api.a0.dev/assets/image?text=Profile%20Intro%20Video&aspect=16:9",
               }}
-              style={{ width: "100%", height: 170, borderRadius: 10 }}
+              style={{ 
+                width: "100%", 
+                height: 170, 
+                borderWidth: 3,
+                borderColor: '#000',
+                transform: [{ rotate: `${Math.random() * 1 - 0.5}deg` }],
+                shadowColor: '#000',
+                shadowOffset: { width: 3, height: 3 },
+                shadowOpacity: 1,
+                shadowRadius: 0
+              }}
             />
             <View style={{
               position: "absolute",
@@ -154,18 +209,19 @@ export default function ProfileScreen() {
               marginLeft: -20,
               width: 40,
               height: 40,
-              borderRadius: 20,
-              backgroundColor: "rgba(0,0,0,0.6)",
+              backgroundColor: "#FFE74C",
               justifyContent: "center",
               alignItems: "center",
+              borderWidth: 2,
+              borderColor: '#000',
             }}>
-              <Text style={{ color: "white", fontSize: 20 }}>▶️</Text>
+              <Text style={{ color: "#000", fontSize: 20, fontWeight: "900" }}>▶️</Text>
             </View>
           </Pressable>
-          <Text style={{ color: t.colors.muted, marginTop: 6 }}>
+          <Text style={{ color: '#000', marginTop: 10, fontWeight: '700' }}>
             Up to 30s • Showcase your expertise
           </Text>
-          <View style={{ flexDirection: "row", marginTop: 8 }}>
+          <View style={{ flexDirection: "row", marginTop: 12 }}>
             <View style={{ marginRight: 8 }}>
               <Button title="Record" variant="secondary" onPress={handleRecordVideo} />
             </View>
@@ -173,32 +229,91 @@ export default function ProfileScreen() {
           </View>
         </View>
 
-        {/* Achievements showcase - Enhanced */}
-        <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginTop: 16 }}>
-          <Text style={sectionTitle(t)}>Achievements</Text>
-          <Pressable onPress={() => nav.navigate("Achievements")}>
-            <Text style={{ color: t.colors.primary, fontWeight: "600" }}>View All</Text>
-          </Pressable>
-        </View>
-        <View style={{ flexDirection: "row", flexWrap: "wrap" }}>
-          {user.badges.map((b) => (
-            <Pressable
-              key={b}
-              onPress={() => Alert.alert("Badge Details", `You earned the "${b}" badge for your contributions!`)}
-            >
-              <Chip label={b} selected style={{ margin: 6 }} />
+        {/* Achievements showcase - Enhanced with Neo-Brutalism styling */}
+        <View style={{ 
+          marginTop: 16,
+          backgroundColor: '#FFE74C',
+          padding: 15,
+          borderWidth: 3,
+          borderColor: '#000',
+          transform: [{ rotate: `${Math.random() * 0.5 - 0.25}deg` }],
+          shadowColor: '#000',
+          shadowOffset: { width: 4, height: 4 },
+          shadowOpacity: 1,
+          shadowRadius: 0,
+          elevation: 5,
+          marginBottom: 15
+        }}>
+          <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
+            <Text style={{ 
+              color: '#000', 
+              fontSize: 20, 
+              fontWeight: "900",
+              textShadowColor: '#000',
+              textShadowOffset: { width: 1, height: 1 },
+              textShadowRadius: 0
+            }}>Achievements</Text>
+            <Pressable onPress={() => nav.navigate("Achievements")}>
+              <Text style={{ color: '#000', fontWeight: "800" }}>View All</Text>
             </Pressable>
-          ))}
+          </View>
+          <View style={{ flexDirection: "row", flexWrap: "wrap", marginTop: 10 }}>
+            {user.badges.map((b) => (
+              <Pressable
+                key={b}
+                onPress={() => Alert.alert("Badge Details", `You earned the "${b}" badge for your contributions!`)}
+              >
+                <Chip label={b} selected style={{ 
+                  margin: 6, 
+                  borderWidth: 2,
+                  borderColor: '#000',
+                  transform: [{ rotate: `${Math.random() * 1 - 0.5}deg` }],
+                  shadowColor: '#000',
+                  shadowOffset: { width: 2, height: 2 },
+                  shadowOpacity: 1,
+                  shadowRadius: 0
+                }} />
+              </Pressable>
+            ))}
+          </View>
         </View>
 
         {/* Activity heatmap (enhanced interactive) */}
         {user.analytics && (
-          <View style={{ marginTop: 16 }}>
-            <Text style={sectionTitle(t)}>Activity Heatmap</Text>
-            <Text style={{ color: t.colors.muted, fontSize: 12, marginBottom: 8 }}>
+          <View style={{ 
+            marginTop: 16,
+            backgroundColor: '#FF6B6B',
+            padding: 15,
+            borderWidth: 3,
+            borderColor: '#000',
+            transform: [{ rotate: `${Math.random() * 0.5 - 0.25}deg` }],
+            shadowColor: '#000',
+            shadowOffset: { width: 4, height: 4 },
+            shadowOpacity: 1,
+            shadowRadius: 0,
+            elevation: 5,
+            marginBottom: 15
+          }}>
+            <Text style={{ 
+              color: '#000', 
+              fontSize: 20, 
+              fontWeight: "900",
+              textShadowColor: '#000',
+              textShadowOffset: { width: 1, height: 1 },
+              textShadowRadius: 0,
+              marginBottom: 10
+            }}>Activity Heatmap</Text>
+            <Text style={{ color: '#000', fontSize: 12, marginBottom: 8, fontWeight: '600' }}>
               Tap any day to see details
             </Text>
-            <View style={{ flexDirection: "row", flexWrap: "wrap" }}>
+            <View style={{ 
+              flexDirection: "row", 
+              flexWrap: "wrap",
+              backgroundColor: '#fff',
+              padding: 10,
+              borderWidth: 2,
+              borderColor: '#000',
+            }}>
               {user.analytics.heatmap.map((v, i) => (
                 <Pressable
                   key={i}
@@ -207,10 +322,10 @@ export default function ProfileScreen() {
                     width: 12,
                     height: 12,
                     margin: 2,
-                    borderRadius: 2,
-                    backgroundColor: heatColor(t, v),
-                    borderWidth: selectedHeatmapDay === i ? 2 : 0,
-                    borderColor: t.colors.primary,
+                    backgroundColor: v === 0 ? '#EEEEEE' : v < 2 ? "#4ECDC4" : v < 3 ? "#1A535C" : "#051821",
+                    borderWidth: selectedHeatmapDay === i ? 2 : 1,
+                    borderColor: '#000',
+                    transform: [{ rotate: `${Math.random() * 0.5 - 0.25}deg` }],
                   }}
                 />
               ))}
@@ -567,30 +682,49 @@ export default function ProfileScreen() {
           </View>
         )}
 
-        {/* Settings shortcuts - Enhanced Interactive */}
+        {/* Settings shortcuts - Enhanced Interactive with Neo-Brutalism styling */}
         <Text style={sectionTitle(t)}>Settings</Text>
+        <View style={{ 
+          backgroundColor: '#FF6B6B',
+          padding: 15,
+          borderWidth: 3,
+          borderColor: '#000',
+          transform: [{ rotate: `${Math.random() * 0.5 - 0.25}deg` }],
+          shadowColor: '#000',
+          shadowOffset: { width: 4, height: 4 },
+          shadowOpacity: 1,
+          shadowRadius: 0,
+          elevation: 5,
+          marginBottom: 15,
+          marginTop: 8
+        }}>
         {["Privacy", "Notifications", "Appearance", "Security"].map((s) => (
           <Pressable
             key={s}
             onPress={() => handleSettingPress(s)}
             style={({ pressed }) => [
               {
-                backgroundColor: pressed ? t.colors.surface : t.colors.card,
-                borderRadius: 12,
+                backgroundColor: pressed ? '#4ECDC4' : '#fff',
                 padding: 12,
                 marginTop: 8,
-                borderWidth: 1,
-                borderColor: t.colors.border,
+                borderWidth: 2,
+                borderColor: '#000',
                 flexDirection: "row",
                 justifyContent: "space-between",
                 alignItems: "center",
+                transform: [{ rotate: `${Math.random() * 1 - 0.5}deg` }],
+                shadowColor: '#000',
+                shadowOffset: { width: 2, height: 2 },
+                shadowOpacity: 1,
+                shadowRadius: 0,
               },
             ]}
           >
-            <Text style={{ color: t.colors.text }}>{s}</Text>
-            <Text style={{ color: t.colors.muted, fontSize: 18 }}>›</Text>
+            <Text style={{ color: '#000', fontWeight: '700' }}>{s}</Text>
+            <Text style={{ color: '#000', fontSize: 18, fontWeight: '900' }}>›</Text>
           </Pressable>
         ))}
+        </View>
         <View style={{ flexDirection: "row", marginTop: 8 }}>
           <View style={{ marginRight: 8 }}>
             <Button
