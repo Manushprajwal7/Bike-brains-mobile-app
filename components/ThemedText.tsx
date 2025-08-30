@@ -1,4 +1,4 @@
-import { StyleSheet, Text, type TextProps } from 'react-native';
+import { StyleSheet, Text, type TextProps, Platform } from 'react-native';
 
 import { useThemeColor } from '@/hooks/useThemeColor';
 
@@ -16,7 +16,7 @@ export function ThemedText({
   ...rest
 }: ThemedTextProps) {
   const color = useThemeColor({ light: lightColor, dark: darkColor }, 'text');
-  const linkColor = useThemeColor({}, 'primary');
+  const linkColor = useThemeColor({ light: lightColor, dark: darkColor }, 'tint');
   
   // Determine if this is a brutalist text style
   const isBrutalist = type === 'brutalist' || type === 'brutalist-title';
@@ -77,8 +77,16 @@ const styles = StyleSheet.create({
     textTransform: 'uppercase',
     marginVertical: 8,
     // Text shadow for brutalist effect
-    textShadowColor: '#000000',
-    textShadowOffset: { width: 1, height: 1 },
-    textShadowRadius: 0,
+    // Using text shadow with platform-specific approach
+    ...Platform.select({
+      web: {
+        textShadow: '1px 1px 0 #000000',
+      },
+      default: {
+        textShadowColor: '#000000',
+        textShadowOffset: { width: 1, height: 1 },
+        textShadowRadius: 0,
+      },
+    }),
   }
 });

@@ -38,7 +38,7 @@ export default function Input({ label, error, style, ...props }: InputProps) {
             borderColor: '#000000',
             borderWidth: 2,
             backgroundColor: t.colors.card,
-            color: '#000000',
+            color: '#FFFFFF',
             borderRadius: 4,
             fontSize: baseSize,
             fontWeight: '600',

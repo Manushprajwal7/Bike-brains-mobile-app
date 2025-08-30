@@ -1,6 +1,7 @@
 import React, { memo, useRef, useState } from "react";
 import {
   Image,
+  Platform,
   Pressable,
   StyleSheet,
   Text,
@@ -56,7 +57,7 @@ function Badge({ label, color }: { label: string; color: string }) {
       }}
     >
       <Text
-        style={{ color: '#000000', fontSize: 12, fontWeight: "900" }}
+        style={{ color: '#FFFFFF', fontSize: 12, fontWeight: "900" }}
       >
         {label}
       </Text>
@@ -226,7 +227,7 @@ function PostCardBase({
           accessibilityRole="button"
           accessibilityLabel="Like post"
         >
-          <Text style={{ color: '#000000', fontWeight: "900" }}>
+          <Text style={{ color: '#FFFFFF', fontWeight: "900" }}>
             ❤️ Like
           </Text>
         </Pressable>
@@ -249,7 +250,7 @@ function PostCardBase({
           accessibilityRole="button"
           accessibilityLabel="Bookmark post"
         >
-          <Text style={{ color: '#000000', fontWeight: "900" }}>
+          <Text style={{ color: '#FFFFFF', fontWeight: "900" }}>
             🔖 Save
           </Text>
         </Pressable>
@@ -274,7 +275,7 @@ function PostCardBase({
           accessibilityRole="button"
           accessibilityLabel="Report post"
         >
-          <Text style={{ color: '#000000', fontWeight: "900" }}>
+          <Text style={{ color: '#FFFFFF', fontWeight: "900" }}>
             🚩 Report
           </Text>
         </Pressable>
@@ -306,14 +307,14 @@ function PostCardBase({
               <Text
                 style={[
                   styles.author,
-                  { color: '#000000', fontSize: 14 * t.typography.scale, fontWeight: '800' },
+                  { color: '#FFFFFF', fontSize: 14 * t.typography.scale, fontWeight: '800' },
                 ]}
               >
                 {author.name}
               </Text>
               <Text
                 style={{
-                  color: '#000000',
+                  color: '#FFFFFF',
                   fontSize: 12 * t.typography.scale,
                   fontWeight: '600',
                 }}
@@ -330,13 +331,20 @@ function PostCardBase({
             style={[
               styles.title,
               { 
-                color: '#000000', 
+                color: '#FFFFFF', 
                 fontSize: 16 * t.typography.scale,
                 fontWeight: '900',
                 marginVertical: 8,
-                textShadowColor: 'rgba(0, 0, 0, 0.2)',
-                textShadowOffset: { width: 1, height: 1 },
-                textShadowRadius: 0
+                ...Platform.select({
+                  web: {
+                    textShadow: '1px 1px 0 rgba(0, 0, 0, 0.2)'
+                  },
+                  default: {
+                    textShadowColor: 'rgba(0, 0, 0, 0.2)',
+                    textShadowOffset: { width: 1, height: 1 },
+                    textShadowRadius: 0
+                  }
+                })
               },
             ]}
           >
@@ -346,7 +354,7 @@ function PostCardBase({
             <Text
               numberOfLines={2}
               style={{
-                color: '#000000',
+                color: '#FFFFFF',
                 marginBottom: 12,
                 fontSize: 13 * t.typography.scale,
                 fontWeight: '600',
@@ -408,10 +416,10 @@ function PostCardBase({
           </Animated.View>
 
           <View style={styles.footerRow}>
-            <Text style={{ color: t.colors.muted }}>❤️ {stats.likes}</Text>
-            <Text style={{ color: t.colors.muted }}>💬 {stats.comments}</Text>
+            <Text style={{ color: '#FFFFFF' }}>❤️ {stats.likes}</Text>
+            <Text style={{ color: '#FFFFFF' }}>💬 {stats.comments}</Text>
             {stats.solved ? (
-              <Text style={{ color: t.colors.success }}>✔ Solved</Text>
+              <Text style={{ color: '#FFFFFF' }}>✔ Solved</Text>
             ) : null}
           </View>
 
@@ -442,14 +450,14 @@ function PostCardBase({
               accessibilityRole="button"
               accessibilityLabel="Translate"
             >
-              <Text style={{ color: t.colors.primary }}>🌐 Translate</Text>
+              <Text style={{ color: '#FFFFFF' }}>🌐 Translate</Text>
             </Pressable>
             <Pressable
               onPress={onRecommend}
               accessibilityRole="button"
               accessibilityLabel="Recommend"
             >
-              <Text style={{ color: t.colors.secondary }}>⭐ Recommend</Text>
+              <Text style={{ color: '#FFFFFF' }}>⭐ Recommend</Text>
             </Pressable>
           </View>
 
@@ -470,7 +478,7 @@ function PostCardBase({
       >
         <Text
           style={{
-            color: t.colors.text,
+            color: '#FFFFFF',
             fontSize: 18 * t.typography.scale,
             fontWeight: "800",
           }}
@@ -511,6 +519,11 @@ const styles = StyleSheet.create({
   headerRow: {
     flexDirection: "row",
     alignItems: "center",
+  },
+  author: {
+    fontSize: 16,
+    fontWeight: '700',
+    marginBottom: 2,
   },
   avatar: {
     width: 36,

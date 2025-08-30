@@ -1,5 +1,5 @@
 import React from "react";
-import { Pressable, StyleSheet, Text, ViewStyle } from "react-native";
+import { Platform, Pressable, StyleSheet, Text, ViewStyle } from "react-native";
 import { useTheme } from "../lib/theme";
 
 export default function Chip({
@@ -38,12 +38,19 @@ export default function Chip({
     >
       <Text
         style={{
-          color: '#000000',
+          color: '#FFFFFF',
           fontWeight: "800",
           fontSize: 14 * t.typography.scale,
-          textShadowColor: 'rgba(0, 0, 0, 0.1)',
-          textShadowOffset: { width: 1, height: 1 },
-          textShadowRadius: 0,
+          ...Platform.select({
+            web: {
+              textShadow: '1px 1px 0 rgba(0, 0, 0, 0.1)',
+            },
+            default: {
+              textShadowColor: 'rgba(0, 0, 0, 0.1)',
+              textShadowOffset: { width: 1, height: 1 },
+              textShadowRadius: 0,
+            },
+          }),
         }}
       >
         {label}

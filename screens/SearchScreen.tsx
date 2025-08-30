@@ -190,7 +190,7 @@ export default function SearchScreen() {
         >
           <Text
             style={{ 
-              color: '#000000', 
+              color: '#FFFFFF', 
               fontSize: 24, 
               fontWeight: "900",
               textShadowColor: 'rgba(0, 0, 0, 0.2)',
@@ -292,7 +292,7 @@ export default function SearchScreen() {
                 ]}
               >
                 <Text style={{ 
-                  color: '#000000', 
+                  color: '#FFFFFF', 
                   fontWeight: '700',
                   fontSize: 14,
                 }}>{s}</Text>
@@ -305,7 +305,7 @@ export default function SearchScreen() {
         {showResults && searchResults.length > 0 && (
           <View style={{ marginTop: 16 }}>
             <Text style={[styles.section, {
-              color: '#000000',
+              color: '#FFFFFF',
               fontSize: 16,
               fontWeight: '900',
               textShadowColor: 'rgba(0, 0, 0, 0.2)',
@@ -335,10 +335,10 @@ export default function SearchScreen() {
                 }}
               >
                 <View style={{ flex: 1 }}>
-                  <Text style={{ color: '#000000', fontWeight: "800" }}>
+                  <Text style={{ color: '#FFFFFF', fontWeight: "800" }}>
                     {result.title}
                   </Text>
-                  <Text style={{ color: '#000000', fontWeight: "600" }}>
+                  <Text style={{ color: '#FFFFFF', fontWeight: "600" }}>
                     {result.type} by {result.author}
                   </Text>
                 </View>
@@ -353,7 +353,7 @@ export default function SearchScreen() {
                   transform: [{ rotate: `${(Math.random() * 1 - 0.5).toFixed(2)}deg` }],
                 }}>
                   <Text style={{ 
-                    color: '#000000',
+                    color: '#FFFFFF',
                     fontSize: 12,
                     fontWeight: "900"
                   }}>
@@ -366,7 +366,7 @@ export default function SearchScreen() {
         )}
 
         {/* Quick filters */}
-        <Text style={styles.section}>Filters</Text>
+        <Text style={[styles.section, { color: '#FFFFFF' }]}>Filters</Text>
         <View style={styles.rowWrap}>
           {vehicleTypes.map((v) => (
             <Chip
@@ -431,11 +431,11 @@ export default function SearchScreen() {
                 alignItems: "center",
               }}
             >
-              <Text style={{ color: t.colors.muted, fontWeight: "700" }}>
+              <Text style={{ color: '#FFFFFF', fontWeight: "700" }}>
                 Recent searches
               </Text>
               <Pressable onPress={clearSearchHistory}>
-                <Text style={{ color: t.colors.primary }}>Clear</Text>
+                <Text style={{ color: '#FFFFFF' }}>Clear</Text>
               </Pressable>
             </View>
             <View style={styles.rowWrap}>
@@ -456,7 +456,7 @@ export default function SearchScreen() {
 
         {savedSearches.length ? (
           <View style={{ marginTop: 12 }}>
-            <Text style={{ color: t.colors.muted, fontWeight: "700" }}>
+            <Text style={{ color: '#FFFFFF', fontWeight: "700" }}>
               Saved searches
             </Text>
             {savedSearches.map((s) => (
@@ -480,11 +480,11 @@ export default function SearchScreen() {
                     performSearch(s.query);
                   }}
                 >
-                  <Text style={{ color: t.colors.text, fontWeight: "700" }}>
+                  <Text style={{ color: '#FFFFFF', fontWeight: "700" }}>
                     {s.query}
                   </Text>
                   <Text
-                    style={{ color: t.colors.muted, marginTop: 2 }}
+                    style={{ color: '#FFFFFF', marginTop: 2 }}
                     numberOfLines={1}
                   >
                     {Object.entries(s.filters)
@@ -500,14 +500,14 @@ export default function SearchScreen() {
                   >
                     <Text
                       style={{
-                        color: s.notify ? t.colors.success : t.colors.muted,
+                        color: '#FFFFFF',
                       }}
                     >
                       {s.notify ? "Alerts On" : "Alerts Off"}
                     </Text>
                   </Pressable>
                   <Pressable onPress={() => removeSavedSearch(s.id)}>
-                    <Text style={{ color: t.colors.danger }}>Remove</Text>
+                    <Text style={{ color: '#FFFFFF' }}>Remove</Text>
                   </Pressable>
                 </View>
               </View>
@@ -516,7 +516,7 @@ export default function SearchScreen() {
         ) : null}
 
         {/* Enhanced Discovery - Interactive trending */}
-        <Text style={styles.section}>Trending</Text>
+        <Text style={[styles.section, { color: '#FFFFFF' }]}>Trending</Text>
         <View style={styles.rowWrap}>
           {trending.map((tag) => (
             <Pressable
@@ -534,7 +534,7 @@ export default function SearchScreen() {
                 }
               ]}
             >
-              <Text style={{ color: t.colors.text, fontWeight: "600" }}>
+              <Text style={{ color: '#FFFFFF', fontWeight: "600" }}>
                 {tag}
               </Text>
             </Pressable>
@@ -542,7 +542,7 @@ export default function SearchScreen() {
         </View>
 
         {/* Enhanced Explore - Interactive cards */}
-        <Text style={styles.section}>Explore</Text>
+        <Text style={[styles.section, { color: '#FFFFFF' }]}>Explore</Text>
         <ScrollView
           horizontal
           showsHorizontalScrollIndicator={false}
@@ -573,7 +573,7 @@ export default function SearchScreen() {
               />
               <Text
                 style={{
-                  color: t.colors.text,
+                  color: '#FFFFFF',
                   fontWeight: "700",
                   marginTop: 6,
                 }}
@@ -585,7 +585,7 @@ export default function SearchScreen() {
         </ScrollView>
 
         {/* Enhanced Parts Finder */}
-        <Text style={styles.section}>Parts Finder</Text>
+        <Text style={[styles.section, { color: '#FFFFFF' }]}>Parts Finder</Text>
         <View
           style={{
             backgroundColor: t.colors.card,
@@ -617,11 +617,11 @@ export default function SearchScreen() {
 
       {/* Advanced Filters Sheet */}
       <BottomSheet visible={sheet} onClose={() => setSheet(false)}>
-        <Text style={{ color: t.colors.text, fontSize: 18, fontWeight: "800" }}>
+        <Text style={{ color: '#FFFFFF', fontSize: 18, fontWeight: "800" }}>
           Advanced Filters
         </Text>
 
-        <Text style={{ color: t.colors.muted, marginTop: 10 }}>Date range</Text>
+        <Text style={{ color: '#FFFFFF', marginTop: 10 }}>Date range</Text>
         <View style={styles.rowWrap}>
           {["24h", "7d", "30d", "90d", "1y", "Any"].map((v) => (
             <Chip
@@ -634,7 +634,7 @@ export default function SearchScreen() {
           ))}
         </View>
 
-        <Text style={{ color: t.colors.muted, marginTop: 8 }}>
+        <Text style={{ color: '#FFFFFF', marginTop: 8 }}>
           Location radius
         </Text>
         <View style={styles.rowWrap}>
@@ -649,7 +649,7 @@ export default function SearchScreen() {
           ))}
         </View>
 
-        <Text style={{ color: t.colors.muted, marginTop: 8 }}>
+        <Text style={{ color: '#FFFFFF', marginTop: 8 }}>
           User reputation
         </Text>
         <View style={styles.rowWrap}>
@@ -664,7 +664,7 @@ export default function SearchScreen() {
           ))}
         </View>
 
-        <Text style={{ color: t.colors.muted, marginTop: 8 }}>
+        <Text style={{ color: '#FFFFFF', marginTop: 8 }}>
           Response type
         </Text>
         <View style={styles.rowWrap}>
@@ -679,7 +679,7 @@ export default function SearchScreen() {
           ))}
         </View>
 
-        <Text style={{ color: t.colors.muted, marginTop: 8 }}>Price range</Text>
+        <Text style={{ color: '#FFFFFF', marginTop: 8 }}>Price range</Text>
         <View style={styles.rowWrap}>
           {["$", "$$", "$$$", "$$-"].map((v) => (
             <Chip
@@ -692,7 +692,7 @@ export default function SearchScreen() {
           ))}
         </View>
 
-        <Text style={{ color: t.colors.muted, marginTop: 8 }}>
+        <Text style={{ color: '#FFFFFF', marginTop: 8 }}>
           Availability
         </Text>
         <View style={styles.rowWrap}>
@@ -743,7 +743,7 @@ export default function SearchScreen() {
 
 const styles = StyleSheet.create({
   section: {
-    color: "#64748B",
+    color: "#FFFFFF",
     fontWeight: "700",
     marginTop: 12,
     marginBottom: 6,

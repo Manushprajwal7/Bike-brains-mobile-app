@@ -92,12 +92,12 @@ export default function ProfileScreen() {
         <View style={{ 
           flexDirection: "row", 
           alignItems: "center",
-          backgroundColor: '#fff',
+          backgroundColor: '#000',
           padding: 15,
           borderWidth: 3,
-          borderColor: '#000',
+          borderColor: '#FFE74C',
           transform: [{ rotate: `${Math.random() * 0.5 - 0.25}deg` }],
-          shadowColor: '#000',
+          shadowColor: '#FFE74C',
           shadowOffset: { width: 4, height: 4 },
           shadowOpacity: 1,
           shadowRadius: 0,
@@ -129,10 +129,10 @@ export default function ProfileScreen() {
             <Pressable onPress={() => Alert.alert("Edit Name", "Edit your display name")}>
               <Text
                 style={{ 
-                  color: '#000', 
+                  color: '#FFFFFF', 
                   fontSize: 24, 
                   fontWeight: "900",
-                  textShadowColor: '#000',
+                  textShadowColor: '#FFE74C',
                   textShadowOffset: { width: 1, height: 1 },
                   textShadowRadius: 0
                 }}
@@ -141,7 +141,7 @@ export default function ProfileScreen() {
               </Text>
             </Pressable>
             <Text style={{ 
-              color: '#000',
+              color: '#FFFFFF',
               fontWeight: '700',
               marginTop: 4
             }}>
@@ -171,12 +171,12 @@ export default function ProfileScreen() {
         {/* Profile Video Intro placeholder - Enhanced with Neo-Brutalism styling */}
         <Text style={sectionTitle(t)}>Intro Video</Text>
         <View style={{ 
-          backgroundColor: '#4ECDC4',
+          backgroundColor: '#000',
           padding: 15,
           borderWidth: 3,
-          borderColor: '#000',
+          borderColor: '#4ECDC4',
           transform: [{ rotate: `${Math.random() * 0.5 - 0.25}deg` }],
-          shadowColor: '#000',
+          shadowColor: '#4ECDC4',
           shadowOffset: { width: 4, height: 4 },
           shadowOpacity: 1,
           shadowRadius: 0,
@@ -218,7 +218,7 @@ export default function ProfileScreen() {
               <Text style={{ color: "#000", fontSize: 20, fontWeight: "900" }}>▶️</Text>
             </View>
           </Pressable>
-          <Text style={{ color: '#000', marginTop: 10, fontWeight: '700' }}>
+          <Text style={{ color: '#FFFFFF', marginTop: 10, fontWeight: '700' }}>
             Up to 30s • Showcase your expertise
           </Text>
           <View style={{ flexDirection: "row", marginTop: 12 }}>
@@ -232,12 +232,12 @@ export default function ProfileScreen() {
         {/* Achievements showcase - Enhanced with Neo-Brutalism styling */}
         <View style={{ 
           marginTop: 16,
-          backgroundColor: '#FFE74C',
+          backgroundColor: '#000',
           padding: 15,
           borderWidth: 3,
-          borderColor: '#000',
+          borderColor: '#FFE74C',
           transform: [{ rotate: `${Math.random() * 0.5 - 0.25}deg` }],
-          shadowColor: '#000',
+          shadowColor: '#FFE74C',
           shadowOffset: { width: 4, height: 4 },
           shadowOpacity: 1,
           shadowRadius: 0,
@@ -246,15 +246,15 @@ export default function ProfileScreen() {
         }}>
           <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
             <Text style={{ 
-              color: '#000', 
+              color: '#FFFFFF', 
               fontSize: 20, 
               fontWeight: "900",
-              textShadowColor: '#000',
+              textShadowColor: '#FFE74C',
               textShadowOffset: { width: 1, height: 1 },
               textShadowRadius: 0
             }}>Achievements</Text>
             <Pressable onPress={() => nav.navigate("Achievements")}>
-              <Text style={{ color: '#000', fontWeight: "800" }}>View All</Text>
+              <Text style={{ color: '#FFFFFF', fontWeight: "800" }}>View All</Text>
             </Pressable>
           </View>
           <View style={{ flexDirection: "row", flexWrap: "wrap", marginTop: 10 }}>
@@ -282,12 +282,12 @@ export default function ProfileScreen() {
         {user.analytics && (
           <View style={{ 
             marginTop: 16,
-            backgroundColor: '#FF6B6B',
+            backgroundColor: '#000',
             padding: 15,
             borderWidth: 3,
-            borderColor: '#000',
+            borderColor: '#FF6B6B',
             transform: [{ rotate: `${Math.random() * 0.5 - 0.25}deg` }],
-            shadowColor: '#000',
+            shadowColor: '#FF6B6B',
             shadowOffset: { width: 4, height: 4 },
             shadowOpacity: 1,
             shadowRadius: 0,
@@ -295,15 +295,15 @@ export default function ProfileScreen() {
             marginBottom: 15
           }}>
             <Text style={{ 
-              color: '#000', 
+              color: '#FFFFFF', 
               fontSize: 20, 
               fontWeight: "900",
-              textShadowColor: '#000',
+              textShadowColor: '#FF6B6B',
               textShadowOffset: { width: 1, height: 1 },
               textShadowRadius: 0,
               marginBottom: 10
             }}>Activity Heatmap</Text>
-            <Text style={{ color: '#000', fontSize: 12, marginBottom: 8, fontWeight: '600' }}>
+            <Text style={{ color: '#FFFFFF', fontSize: 12, marginBottom: 8, fontWeight: '600' }}>
               Tap any day to see details
             </Text>
             <View style={{ 
@@ -535,6 +535,196 @@ export default function ProfileScreen() {
             variant="ghost"
             onPress={() => nav.navigate("Achievements")}
           />
+        </View>
+
+        {/* Quick Actions - New Enhanced Feature */}
+        <View style={{ 
+          marginTop: 16,
+          backgroundColor: '#000',
+          padding: 15,
+          borderWidth: 3,
+          borderColor: '#6BF178',
+          transform: [{ rotate: `${Math.random() * 0.5 - 0.25}deg` }],
+          shadowColor: '#6BF178',
+          shadowOffset: { width: 4, height: 4 },
+          shadowOpacity: 1,
+          shadowRadius: 0,
+          elevation: 5,
+          marginBottom: 15
+        }}>
+          <Text style={{ 
+            color: '#FFFFFF', 
+            fontSize: 20, 
+            fontWeight: "900",
+            textShadowColor: '#6BF178',
+            textShadowOffset: { width: 1, height: 1 },
+            textShadowRadius: 0,
+            marginBottom: 15
+          }}>Quick Actions</Text>
+          <View style={{ flexDirection: "row", flexWrap: "wrap" }}>
+            <Pressable
+              onPress={() => Alert.alert("Share Profile", "Share your profile with others!")}
+              style={{
+                backgroundColor: '#6BF178',
+                padding: 12,
+                borderWidth: 2,
+                borderColor: '#000',
+                marginRight: 8,
+                marginBottom: 8,
+                transform: [{ rotate: `${Math.random() * 1 - 0.5}deg` }],
+                shadowColor: '#000',
+                shadowOffset: { width: 2, height: 2 },
+                shadowOpacity: 1,
+                shadowRadius: 0,
+              }}
+            >
+              <Text style={{ color: '#000', fontWeight: '900' }}>📤 Share Profile</Text>
+            </Pressable>
+            <Pressable
+              onPress={() => Alert.alert("Export Data", "Export your profile data")}
+              style={{
+                backgroundColor: '#FFE74C',
+                padding: 12,
+                borderWidth: 2,
+                borderColor: '#000',
+                marginRight: 8,
+                marginBottom: 8,
+                transform: [{ rotate: `${Math.random() * 1 - 0.5}deg` }],
+                shadowColor: '#000',
+                shadowOffset: { width: 2, height: 2 },
+                shadowOpacity: 1,
+                shadowRadius: 0,
+              }}
+            >
+              <Text style={{ color: '#000', fontWeight: '900' }}>💾 Export Data</Text>
+            </Pressable>
+            <Pressable
+              onPress={() => Alert.alert("QR Code", "Generate QR code for your profile")}
+              style={{
+                backgroundColor: '#FF6B6B',
+                padding: 12,
+                borderWidth: 2,
+                borderColor: '#000',
+                marginRight: 8,
+                marginBottom: 8,
+                transform: [{ rotate: `${Math.random() * 1 - 0.5}deg` }],
+                shadowColor: '#000',
+                shadowOffset: { width: 2, height: 2 },
+                shadowOpacity: 1,
+                shadowRadius: 0,
+              }}
+            >
+              <Text style={{ color: '#000', fontWeight: '900' }}>📱 QR Code</Text>
+            </Pressable>
+            <Pressable
+              onPress={() => Alert.alert("Dark Mode", "Toggle dark/light theme")}
+              style={{
+                backgroundColor: '#4ECDC4',
+                padding: 12,
+                borderWidth: 2,
+                borderColor: '#000',
+                marginBottom: 8,
+                transform: [{ rotate: `${Math.random() * 1 - 0.5}deg` }],
+                shadowColor: '#000',
+                shadowOffset: { width: 2, height: 2 },
+                shadowOpacity: 1,
+                shadowRadius: 0,
+              }}
+            >
+              <Text style={{ color: '#000', fontWeight: '900' }}>🌙 Theme</Text>
+            </Pressable>
+          </View>
+        </View>
+
+        {/* Profile Insights - New Enhanced Feature */}
+        <View style={{ 
+          marginTop: 16,
+          backgroundColor: '#000',
+          padding: 15,
+          borderWidth: 3,
+          borderColor: '#4ECDC4',
+          transform: [{ rotate: `${Math.random() * 0.5 - 0.25}deg` }],
+          shadowColor: '#4ECDC4',
+          shadowOffset: { width: 4, height: 4 },
+          shadowOpacity: 1,
+          shadowRadius: 0,
+          elevation: 5,
+          marginBottom: 15
+        }}>
+          <Text style={{ 
+            color: '#FFFFFF', 
+            fontSize: 20, 
+            fontWeight: "900",
+            textShadowColor: '#4ECDC4',
+            textShadowOffset: { width: 1, height: 1 },
+            textShadowRadius: 0,
+            marginBottom: 15
+          }}>Profile Insights</Text>
+          <View style={{ flexDirection: "row", justifyContent: "space-between", marginBottom: 12 }}>
+            <View style={{
+              backgroundColor: '#FFE74C',
+              padding: 10,
+              borderWidth: 2,
+              borderColor: '#000',
+              flex: 1,
+              marginRight: 8,
+              transform: [{ rotate: `${Math.random() * 1 - 0.5}deg` }],
+              shadowColor: '#000',
+              shadowOffset: { width: 2, height: 2 },
+              shadowOpacity: 1,
+              shadowRadius: 0,
+            }}>
+              <Text style={{ color: '#000', fontWeight: '900', fontSize: 18, textAlign: 'center' }}>127</Text>
+              <Text style={{ color: '#000', fontWeight: '700', fontSize: 12, textAlign: 'center' }}>Profile Views</Text>
+            </View>
+            <View style={{
+              backgroundColor: '#6BF178',
+              padding: 10,
+              borderWidth: 2,
+              borderColor: '#000',
+              flex: 1,
+              marginRight: 8,
+              transform: [{ rotate: `${Math.random() * 1 - 0.5}deg` }],
+              shadowColor: '#000',
+              shadowOffset: { width: 2, height: 2 },
+              shadowOpacity: 1,
+              shadowRadius: 0,
+            }}>
+              <Text style={{ color: '#000', fontWeight: '900', fontSize: 18, textAlign: 'center' }}>89%</Text>
+              <Text style={{ color: '#000', fontWeight: '700', fontSize: 12, textAlign: 'center' }}>Help Rate</Text>
+            </View>
+            <View style={{
+              backgroundColor: '#FF6B6B',
+              padding: 10,
+              borderWidth: 2,
+              borderColor: '#000',
+              flex: 1,
+              transform: [{ rotate: `${Math.random() * 1 - 0.5}deg` }],
+              shadowColor: '#000',
+              shadowOffset: { width: 2, height: 2 },
+              shadowOpacity: 1,
+              shadowRadius: 0,
+            }}>
+              <Text style={{ color: '#000', fontWeight: '900', fontSize: 18, textAlign: 'center' }}>42</Text>
+              <Text style={{ color: '#000', fontWeight: '700', fontSize: 12, textAlign: 'center' }}>This Month</Text>
+            </View>
+          </View>
+          <Pressable
+            onPress={() => Alert.alert("Detailed Analytics", "View comprehensive profile analytics and engagement metrics")}
+            style={{
+              backgroundColor: '#4ECDC4',
+              padding: 12,
+              borderWidth: 2,
+              borderColor: '#000',
+              transform: [{ rotate: `${Math.random() * 1 - 0.5}deg` }],
+              shadowColor: '#000',
+              shadowOffset: { width: 2, height: 2 },
+              shadowOpacity: 1,
+              shadowRadius: 0,
+            }}
+          >
+            <Text style={{ color: '#000', fontWeight: '900', textAlign: 'center' }}>📊 View Detailed Analytics</Text>
+          </Pressable>
         </View>
 
         {/* Social - Enhanced */}

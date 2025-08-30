@@ -25,49 +25,42 @@ export default function RootLayout() {
           headerShown: false,
           animation: 'slide_from_right',
           gestureEnabled: true,
-          gestureDirection: 'horizontal',
-          animationDuration: 250,
-          presentation: 'card',
           headerTitleAlign: 'center',
-          headerBackTitleVisible: false,
-          headerBackVisible: true,
           headerTitleStyle: {
             fontWeight: 'bold',
           },
         }}
       >
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+        <Stack.Screen name="(tabs)" />
         <Stack.Screen name="+not-found" />
+        
+        {/* Screens */}
         <Stack.Screen 
-          name="ProfileScreen" 
+          name="profile" 
           options={{
             headerShown: true,
-            title: 'Profile',
-            animation: 'slide_from_right',
+            title: 'Profile'
           }}
         />
         <Stack.Screen 
-          name="ProfileSetupScreen" 
+          name="profile-setup" 
           options={{
             headerShown: true,
-            title: 'Edit Profile',
-            animation: 'slide_from_right',
+            title: 'Edit Profile'
           }}
         />
         <Stack.Screen 
-          name="SettingsScreen" 
+          name="settings" 
           options={{
             headerShown: true,
-            title: 'Settings',
-            animation: 'slide_from_right',
+            title: 'Settings'
           }}
         />
         <Stack.Screen 
-          name="NotificationsScreen" 
+          name="notifications" 
           options={{
             headerShown: true,
-            title: 'All Notifications',
-            animation: 'slide_from_right',
+            title: 'All Notifications'
           }}
         />
       </Stack>

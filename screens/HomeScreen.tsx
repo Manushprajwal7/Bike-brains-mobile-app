@@ -1,29 +1,27 @@
+import { useNavigation } from "@react-navigation/native";
 import React, {
   useCallback,
-  useMemo,
-  useState,
   useEffect,
+  useMemo,
   useRef,
+  useState,
 } from "react";
 import {
+  Alert,
   Animated,
   FlatList,
+  Pressable,
   RefreshControl,
   SafeAreaView,
   StyleSheet,
   Text,
   View,
-  Pressable,
-  Alert,
 } from "react-native";
-import { useTheme } from "../lib/theme";
 import PostCard, { PostCardProps } from "../components/PostCard";
-import Button from "../components/Button";
-import FAB from "../components/FAB";
-import { useNavigation } from "@react-navigation/native";
+import { recommendForUser } from "../lib/ai";
 import { getJSON, setJSON } from "../lib/cache";
 import { useAppStore } from "../lib/store";
-import { recommendForUser } from "../lib/ai";
+import { useTheme } from "../lib/theme";
 
 const TRENDING = [
   "#ChainNoise",
@@ -377,142 +375,7 @@ export default function HomeScreen() {
           </View>
         ) : null}
 
-        {/* AI picks - now interactive */}
-        {aiPicks.length ? (
-          <Animated.ScrollView
-            horizontal
-            showsHorizontalScrollIndicator={false}
-            style={{ marginTop: 8 }}
-          >
-            {aiPicks.map((tag) => (
-              <View key={tag} style={{ marginRight: 8 }}>
-                <Button
-                  title={`🤖 ${tag}`}
-                  variant="secondary"
-                  onPress={() => handleAIPickPress(tag)}
-                />
-              </View>
-            ))}
-          </Animated.ScrollView>
-        ) : null}
-
-        {/* Trending topics slider - now interactive */}
-        <Animated.ScrollView
-          horizontal
-          showsHorizontalScrollIndicator={false}
-          style={{ marginTop: 8 }}
-        >
-          {TRENDING.map((tag) => (
-            <View key={tag} style={{ marginRight: 8 }}>
-              <Button
-                title={tag}
-                variant="ghost"
-                onPress={() => handleTrendingTopicPress(tag)}
-              />
-            </View>
-          ))}
-        </Animated.ScrollView>
-
-        {/* Urgency filters */}
-        <View style={{ flexDirection: "row", flexWrap: "wrap", marginTop: 12 }}>
-          {URGENCY.map((u) => (
-            <View key={u} style={{ marginRight: 8, marginBottom: 8 }}>
-              <Button
-                title={
-                  u === "all" ? "All" : u.charAt(0).toUpperCase() + u.slice(1)
-                }
-                variant={urgency === u ? "primary" : "ghost"}
-                onPress={() => setUrgency(u)}
-              />
-            </View>
-          ))}
-        </View>
-
-        {/* Enhanced quick actions with better functionality */}
-        <View style={{ flexDirection: "row", flexWrap: "wrap", marginTop: 8 }}>
-          <View style={{ marginRight: 8, marginBottom: 8 }}>
-            <Button
-              title="🚨 SOS"
-              variant="secondary"
-              onPress={() => nav.navigate("LiveHelp")}
-            />
-          </View>
-          <View style={{ marginRight: 8, marginBottom: 8 }}>
-            <Button
-              title="🌦️ Weather"
-              variant="ghost"
-              onPress={handleWeatherPress}
-            />
-          </View>
-          <View style={{ marginRight: 8, marginBottom: 8 }}>
-            <Button
-              title="🚧 Traffic"
-              variant="ghost"
-              onPress={handleTrafficPress}
-            />
-          </View>
-          <View style={{ marginRight: 8, marginBottom: 8 }}>
-            <Button
-              title="🎪 Events"
-              variant="secondary"
-              onPress={() => nav.navigate("Events")}
-            />
-          </View>
-          <View style={{ marginRight: 8, marginBottom: 8 }}>
-            <Button
-              title="🔩 Parts"
-              variant="ghost"
-              onPress={() => nav.navigate("Marketplace")}
-            />
-          </View>
-          <View style={{ marginRight: 8, marginBottom: 8 }}>
-            <Button
-              title="Mechanics Nearby"
-              variant="ghost"
-              onPress={() => nav.navigate("LiveHelp")}
-            />
-          </View>
-        </View>
-
-        {/* New quick action buttons */}
-        <View style={{ flexDirection: "row", flexWrap: "wrap", marginTop: 8 }}>
-          <Button
-            icon="weather-sunny"
-            label="Weather"
-            onPress={handleWeatherPress}
-            style={{ margin: 4 }}
-          />
-          <Button
-            icon="traffic-light"
-            label="Traffic"
-            onPress={handleTrafficPress}
-            style={{ margin: 4 }}
-          />
-          <Button
-            icon="garage"
-            label="My Garage"
-            onPress={() => nav.navigate("VehicleRegistrationScreen")}
-            style={{ margin: 4 }}
-          />
-          <Button
-            icon="bell"
-            label="Reminders"
-            onPress={() => nav.navigate("RemindersScreen")}
-            style={{ margin: 4 }}
-          />
-          <Button
-            icon="help-circle"
-            label="Help"
-            onPress={() => nav.navigate("HelpSupportScreen")}
-            style={{ margin: 4 }}
-          />
-          <Button
-            icon="store"
-            label="Shop"
-            onPress={() => nav.navigate("MarketplaceScreen")}
-            style={{ margin: 4 }}
-          />
-        </View>
+        {/* All buttons removed as requested */}
       </View>
     ),
     [
@@ -583,18 +446,7 @@ export default function HomeScreen() {
           bottom: 24,
           transform: [{ translateY: fabY }],
         }}
-      >
-        <FAB
-          actions={[
-            { label: "New Post", onPress: () => nav.navigate("Post") },
-            {
-              label: "Visual Search",
-              onPress: () => nav.navigate("VisualSearch"),
-            },
-            { label: "Live Help", onPress: () => nav.navigate("LiveHelp") },
-          ]}
-        />
-      </Animated.View>
+      ></Animated.View>
     </SafeAreaView>
   );
 }

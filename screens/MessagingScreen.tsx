@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Pressable, SafeAreaView, ScrollView, Text, View, Alert } from 'react-native';
+import { Pressable, SafeAreaView, ScrollView, Text, View, Alert, Dimensions, useWindowDimensions } from 'react-native';
 import Button from '../components/Button';
 import Input from '../components/Input';
 import { smartReplies } from '../lib/ai';
@@ -8,6 +8,8 @@ import { useTheme } from '../lib/theme';
 
 export default function MessagingScreen() {
   const t = useTheme();
+  const { width } = useWindowDimensions();
+  const isMobile = width < 768;
   const {
     conversations,
     messages,
@@ -25,6 +27,7 @@ export default function MessagingScreen() {
   const [message, setMessage] = useState('');
   const [suggestions, setSuggestions] = useState<string[]>([]);
   const [currentFilter, setCurrentFilter] = useState<'Active' | 'Completed' | 'Services'>('Active');
+  const [showConversationList, setShowConversationList] = useState(!isMobile);
 
   useEffect(() => {
     if (!conversations.length) seedConversations();
@@ -161,9 +164,19 @@ export default function MessagingScreen() {
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: t.colors.background }}>
-      <View style={{ flexDirection: 'row', flex: 1 }}>
-        {/* Enhanced Conversation list */}
-        <View style={{ width: 250, borderRightWidth: 1, borderRightColor: t.colors.border }}>
+      <View style={{ flexDirection: isMobile ? 'column' : 'row', flex: 1 }}>
+        {/* Enhanced Conversation list - conditionally shown on mobile */}
+        {(showConversationList || !isMobile) && (
+        <View style={{ 
+          width: isMobile ? '100%' : 250, 
+          height: isMobile ? '100%' : undefined,
+          borderRightWidth: isMobile ? 0 : 1, 
+          borderRightColor: t.colors.border,
+          position: isMobile ? 'absolute' : 'relative',
+          zIndex: isMobile ? 10 : 1,
+          backgroundColor: t.colors.background,
+          flex: isMobile ? 1 : undefined
+        }}>
           <View style={{ 
             padding: 12, 
             borderBottomWidth: 3, 
@@ -175,7 +188,10 @@ export default function MessagingScreen() {
             shadowOpacity: 1,
             shadowRadius: 0,
             elevation: 5,
-            marginBottom: 5
+            marginBottom: 5,
+            flexDirection: 'row',
+            justifyContent: 'space-between',
+            alignItems: 'center'
           }}>
             <Text style={{ 
               color: '#000', 
@@ -185,6 +201,7 @@ export default function MessagingScreen() {
               textShadowOffset: { width: 1, height: 1 },
               textShadowRadius: 0
             }}>Messages</Text>
+
             <View style={{ flexDirection: 'row', marginTop: 8 }}>
               {(['Active', 'Completed', 'Services'] as const).map((f) => (
                 <Pressable 
@@ -220,7 +237,10 @@ export default function MessagingScreen() {
             {filteredConversations.map((c) => (
               <Pressable 
                 key={c.id} 
-                onPress={() => setActive(c.id)} 
+                onPress={() => {
+                  setActive(c.id);
+                  if (isMobile) setShowConversationList(false);
+                }} 
                 style={{ 
                   padding: 12, 
                   backgroundColor: active === c.id ? '#FFE74C' : '#fff', 
@@ -300,9 +320,14 @@ export default function MessagingScreen() {
             ))}
           </ScrollView>
         </View>
+        )}
 
         {/* Enhanced Thread */}
-        <View style={{ flex: 1, padding: 12 }}>
+        <View style={{ 
+          flex: 1, 
+          padding: 12,
+          display: (isMobile && showConversationList) ? 'none' : 'flex'
+        }}>
           <View style={{ 
             flexDirection: 'row', 
             alignItems: 'center', 
@@ -319,6 +344,25 @@ export default function MessagingScreen() {
             elevation: 5,
             marginBottom: 10
           }}>
+            {isMobile && (
+              <Pressable 
+                onPress={() => setShowConversationList(true)}
+                style={{
+                  marginRight: 8,
+                  padding: 8,
+                  borderWidth: 2,
+                  borderColor: '#000',
+                  backgroundColor: '#FFE74C',
+                  transform: [{ rotate: `${Math.random() * 1 - 0.5}deg` }],
+                  shadowColor: '#000',
+                  shadowOffset: { width: 2, height: 2 },
+                  shadowOpacity: 1,
+                  shadowRadius: 0,
+                }}
+              >
+                <Text style={{ fontWeight: '900', color: '#000' }}>←</Text>
+              </Pressable>
+            )}
             <Text style={{ 
               color: '#000', 
               fontSize: 20, 
@@ -375,7 +419,7 @@ export default function MessagingScreen() {
                   )}
                   {m.mediaUrls && m.mediaUrls.length ? (
                     <View style={{ marginTop: m.text ? 6 : 0 }}>
-                      <Text style={{ color: m.from === 'You' ? '#fff' : t.colors.text }}>
+                      <Text style={{ color: '#FFFFFF' }}>
                         📎 {m.mediaUrls.length} attachment(s)
                       </Text>
                       {m.mediaUrls.map((url, index) => (
@@ -385,7 +429,7 @@ export default function MessagingScreen() {
                           style={{ marginTop: 4 }}
                         >
                           <Text style={{ 
-                            color: m.from === 'You' ? '#E5E7EB' : t.colors.muted,
+                            color: '#FFFFFF',
                             textDecorationLine: 'underline'
                           }}>
                             {url.includes('photo') ? '📷 Photo' : 
@@ -401,13 +445,13 @@ export default function MessagingScreen() {
                       onPress={() => Alert.alert("Location", `Lat: ${m.location!.lat}, Lng: ${m.location!.lng}`)}
                       style={{ marginTop: m.text ? 6 : 0 }}
                     >
-                      <Text style={{ color: m.from === 'You' ? '#fff' : t.colors.text }}>
+                      <Text style={{ color: '#FFFFFF' }}>
                         📍 Location shared
                       </Text>
                     </Pressable>
                   )}
                   <Text style={{ 
-                    color: m.from === 'You' ? '#E5E7EB' : t.colors.muted, 
+                    color: '#FFFFFF', 
                     fontSize: 11, 
                     marginTop: 4 
                   }}>
@@ -432,7 +476,7 @@ export default function MessagingScreen() {
                       {m.reactions?.[e]?.length ? (
                         <Text style={{ 
                           fontSize: 10, 
-                          color: t.colors.muted,
+                          color: '#FFFFFF',
                           textAlign: 'center' 
                         }}>
                           {m.reactions[e].length}
@@ -452,10 +496,10 @@ export default function MessagingScreen() {
                   flexDirection: 'row',
                   alignItems: 'center'
                 }}>
-                  <Text style={{ color: t.colors.muted }}>Typing</Text>
+                  <Text style={{ color: '#FFFFFF' }}>Typing</Text>
                   <View style={{ flexDirection: 'row', marginLeft: 4 }}>
                     {[1, 2, 3].map((i) => (
-                      <Text key={i} style={{ color: t.colors.muted, marginHorizontal: 1 }}>•</Text>
+                      <Text key={i} style={{ color: '#FFFFFF', marginHorizontal: 1 }}>•</Text>
                     ))}
                   </View>
                 </View>
@@ -463,66 +507,7 @@ export default function MessagingScreen() {
             ) : null}
           </ScrollView>
 
-          {/* Enhanced Smart replies */}
-          {suggestions.length ? (
-            <View style={{ 
-              marginBottom: 12,
-              padding: 10,
-              borderWidth: 3,
-              borderColor: '#000',
-              backgroundColor: '#fff',
-              transform: [{ rotate: `${Math.random() * 0.5 - 0.25}deg` }],
-              shadowColor: '#000',
-              shadowOffset: { width: 3, height: 3 },
-              shadowOpacity: 1,
-              shadowRadius: 0,
-              elevation: 5
-            }}>
-              <Text style={{ 
-                color: '#000', 
-                fontSize: 14, 
-                fontWeight: '900',
-                marginBottom: 6,
-                textShadowColor: '#000',
-                textShadowOffset: { width: 0.5, height: 0.5 },
-                textShadowRadius: 0
-              }}>
-                Quick replies:
-              </Text>
-              <View style={{ flexDirection: 'row', flexWrap: 'wrap' }}>
-                {suggestions.map((s, i) => (
-                  <Pressable 
-                    key={i} 
-                    onPress={() => setMessage(s)} 
-                    style={({ pressed }) => [
-                      {
-                        paddingVertical: 6, 
-                        paddingHorizontal: 10, 
-                        marginRight: 8, 
-                        marginBottom: 8, 
-                        borderRadius: 0, 
-                        backgroundColor: pressed ? '#6BF178' : '#FFE74C',
-                        borderWidth: 2,
-                        borderColor: '#000',
-                        transform: [{ rotate: `${Math.random() * 1 - 0.5}deg` }],
-                        shadowColor: '#000',
-                        shadowOffset: { width: 2, height: 2 },
-                        shadowOpacity: 1,
-                        shadowRadius: 0,
-                        elevation: 3
-                      }
-                    ]}
-                  >
-                    <Text style={{ 
-                      color: '#000', 
-                      fontSize: 14,
-                      fontWeight: '800'
-                    }}>{s}</Text>
-                  </Pressable>
-                ))}
-              </View>
-            </View>
-          ) : null}
+
 
           {/* Enhanced Composer */}
           <View style={{ 
